@@ -187,7 +187,7 @@ flowchart TD
 
 ### 7.4. Giao diện dashboard
 
- <img src="docs/images/dashboard.png" width="400" alt="Giao diện Node-RED Dashboard tổng quan" />
+ <img src="docs/images/dashboard.png" width="800" alt="Giao diện Node-RED Dashboard tổng quan" />
  
 ---
 
