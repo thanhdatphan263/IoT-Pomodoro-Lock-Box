@@ -172,12 +172,14 @@ flowchart TD
 | **Nút nhấn vật lý** | `PIN` | `GPIO 14` | `INPUT_PULLUP` | Chân còn lại nối `GND`, chống dội `40 ms` |
 | **LED báo động** | LED tích hợp | `GPIO 2` | `OUTPUT` | Nhấp nháy chu kỳ `180 ms` khi đang báo động |
 
-### 7.3. Hình ảnh phần cứng & giao diện thực tế
+### 7.3. Hình ảnh phần cứng thực tế
 
-| Toàn cảnh hộp Pomodoro thực tế | Giao diện Node-RED Dashboard |
-| :---: | :---: |
-| ![Phần cứng thực tế](docs/images/hardware.jpg) | ![Node-RED Dashboard](docs/images/dashboard.png) |
+| <img src="docs/images/hardware-1.jpg" width="260" alt="Toàn cảnh hộp Pomodoro" /> | <img src="docs/images/hardware-2.jpg" width="260" alt="Bên trong hộp Pomodoro" /> | <img src="docs/images/hardware-3.jpg" width="260" alt="Màn hình và chốt khóa hộp" /> |
 
+### 7.4. Giao diện dashboard
+
+ <img src="docs/images/dashboard.png" width="400" alt="Giao diện Node-RED Dashboard tổng quan" />
+ 
 ---
 
 ## 8. Giao Thức Truyền Thông MQTT
