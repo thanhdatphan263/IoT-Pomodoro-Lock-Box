@@ -172,12 +172,14 @@ flowchart TD
 | **Nút nhấn vật lý** | `PIN` | `GPIO 14` | `INPUT_PULLUP` | Chân còn lại nối `GND`, chống dội `40 ms` |
 | **LED báo động** | LED tích hợp | `GPIO 2` | `OUTPUT` | Nhấp nháy chu kỳ `180 ms` khi đang báo động |
 
-### 7.3. Hình ảnh phần cứng & giao diện thực tế
+### 7.3. Hình ảnh phần cứng thực tế
 
-| Toàn cảnh hộp Pomodoro thực tế | Giao diện Node-RED Dashboard |
-| :---: | :---: |
-| ![Phần cứng thực tế](docs/images/hardware.jpg) | ![Node-RED Dashboard](docs/images/dashboard.png) |
+| <img src="docs/images/hardware-1.jpg" width="260" alt="Toàn cảnh hộp Pomodoro" /> | <img src="docs/images/hardware-2.jpg" width="260" alt="Bên trong hộp Pomodoro" /> | <img src="docs/images/hardware-3.jpg" width="260" alt="Màn hình và chốt khóa hộp" /> |
 
+### 7.4. Giao diện dashboard
+
+ <img src="docs/images/dashboard.png" width="400" alt="Giao diện Node-RED Dashboard tổng quan" />
+ 
 ---
 
 ## 8. Giao Thức Truyền Thông MQTT
@@ -226,7 +228,7 @@ Thiết bị kết nối tới broker `broker.emqx.io` cổng `1883` và sử d�
 IOT-POMODORO-LOCK-BOX/
 ├── docs/
 │   └── images/            # Ảnh từng linh kiện, ảnh hộp thực tế và ảnh Dashboard
-├── firmware/
+├── src/
 │   └── main.cpp           # Mã nguồn firmware ESP32 đầy đủ
 ├── nodered/
 │   └── flow.json          # Toàn bộ Flow và giao diện Node-RED Dashboard
@@ -263,7 +265,9 @@ IOT-POMODORO-LOCK-BOX/
 
 ---
 
-## 11. Kịch Bản Kiểm Thử Thực Tế
+## 11. Kiểm Thử Thực Tế
+
+### 11.1. Kịch Bản 
 
 | Mã | Kịch bản kiểm thử | Thao tác thực hiện | Kết quả đạt được | Đánh&nbsp;giá |
 | :--- | :--- | :--- | :--- | :---: |
@@ -274,6 +278,14 @@ IOT-POMODORO-LOCK-BOX/
 | **TC&#8209;05** | Báo động lấy máy & đóng nắp rỗng | Mở nắp rút điện thoại, thử đóng nắp rỗng rồi mới trả máy lại | Chuyển liên tiếp `LID_OPEN` → `LID_AND_PHONE` → `NO_PHONE`, giữ còi hú và đóng băng đồng hồ cho tới khi đủ cả máy và nắp; hết giờ báo `HOÀN THÀNH (CÓ LỖI)` | Đạt |
 | **TC&#8209;06** | Hủy phiên sớm bằng nút cứng | Đang chạy, nhấn giữ nút vật lý 3 giây | Hiện thanh tiến trình hủy màu đỏ, đủ 3 giây mở chốt, bíp dài <code>750&nbsp;ms</code> và ghi nhận `FAILED` | Đạt |
 | **TC&#8209;07** | Điều khiển từ xa qua Dashboard | Đổi thời gian, bấm bắt đầu và hủy phiên trực tiếp trên web | ESP32 nhận lệnh qua `pomo_box_01/cmd`, phản hồi tức thời trên `GMT130-V1.0` và cập nhật bảng lịch sử | Đạt |
+
+### 11.2. Một số hình ảnh giao diện Node-RED Dashboard thực tế
+
+| Tổng quan / Đang tập trung | Hoàn thành xuất sắc (TC&#8209;03) |
+| :---: | :---: |
+| <img src="docs/images/dashboard.png" width="400" alt="Giao diện Node-RED Dashboard tổng quan" /> | <img src="docs/images/dashboard-success.png" width="400" alt="Giao diện hoàn thành xuất sắc" /> |
+| **Cảnh báo gian lận (TC&#8209;04 / TC&#8209;05)** | **Hủy phiên sớm (TC&#8209;06)** |
+| <img src="docs/images/dashboard-tamper.png" width="400" alt="Giao diện cảnh báo gian lận" /> | <img src="docs/images/dashboard-failed.png" width="400" alt="Giao diện hủy phiên sớm" /> |
 
 ---
 
