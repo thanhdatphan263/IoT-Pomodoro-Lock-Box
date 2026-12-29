@@ -4,7 +4,7 @@
 ![C++](https://img.shields.io/badge/Firmware-C%2B%2B%20%2F%20Arduino-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![MQTT](https://img.shields.io/badge/Protocol-MQTT%20EMQX-660066?style=for-the-badge&logo=eclipse-mosquitto&logoColor=white)
 ![Node-RED](https://img.shields.io/badge/Dashboard-Node--RED-8F0000?style=for-the-badge&logo=nodered&logoColor=white)
-![Display](https://img.shields.io/badge/Display-ST7789%20240x240-1E88E5?style=for-the-badge)
+![Display](https://img.shields.io/badge/Display-GMT130--V1.0%20ST7789-1E88E5?style=for-the-badge)
 
 ---
 
@@ -22,13 +22,13 @@
 
 ## 2. Tổng Quan Dự Án
 
-Hộp Khóa Tập Trung Pomodoro IoT là thiết bị hỗ trợ rèn luyện kỷ luật học tập và làm việc theo phương pháp Pomodoro trên nền tảng vi điều khiển **ESP32**. Thay vì chỉ đếm ngược mềm trên ứng dụng điện thoại rất dễ bị bỏ qua, hệ thống kết hợp cơ cấu chốt khóa vật lý cùng cảm biến kép để buộc người dùng cách ly hoàn toàn khỏi điện thoại trong suốt phiên tập trung.
+Hộp Khóa Tập Trung Pomodoro IoT là thiết bị hỗ trợ rèn luyện kỷ luật học tập và làm việc theo phương pháp Pomodoro trên nền tảng vi điều khiển **ESP32**. Thay vì chỉ đếm ngược bằng ứng dụng điện thoại rất dễ bị bỏ qua, hệ thống kết hợp chốt khóa vật lý cùng cảm biến kép để cách ly hoàn toàn điện thoại trong suốt phiên tập trung, đồng thời cho phép người dùng hoặc phụ huynh theo dõi quá trình học tập từ xa.
 
 Hệ thống vận hành đồng bộ giữa phần cứng và nền tảng web:
 
-1. **Tương tác trực tiếp trên hộp:** Màn hình màu IPS ST7789 hiển thị đầy đủ tiếng Việt có dấu gồm trạng thái Wi-Fi, MQTT, đồng hồ đếm ngược, thanh tiến trình, khoảng cách đo từ cảm biến và cảnh báo vi phạm. Người dùng bắt đầu phiên, xác nhận kết quả hoặc nhấn giữ 3 giây để hủy khẩn cấp ngay bằng nút bấm vật lý.
+1. **Tương tác trực tiếp trên hộp:** Màn hình màu IPS 1.3 inch `GMT130-V1.0` dùng chip điều khiển `ST7789` hiển thị đầy đủ tiếng Việt có dấu gồm trạng thái Wi-Fi, MQTT, đồng hồ đếm ngược, thanh tiến trình, khoảng cách đo từ cảm biến và cảnh báo vi phạm. Người dùng bắt đầu phiên, xác nhận kết quả hoặc nhấn giữ 3 giây để hủy khẩn cấp ngay bằng nút bấm vật lý.
 2. **Giám sát gian lận đa lớp:** Kết hợp đồng thời cảm biến siêu âm HC-SR04 đo khoảng cách đặt máy và cảm biến hồng ngoại MH-B giám sát đóng mở nắp. Mọi hành vi cậy nắp, rút điện thoại hay đóng nắp hộp rỗng đều kích hoạt báo động âm thanh, nhấp nháy màn hình và lập tức đóng băng đồng hồ đếm ngược.
-3. **Điều khiển và theo dõi hai chiều qua Node-RED Dashboard:** Thiết bị trao đổi dữ liệu JSON thời gian thực qua giao thức MQTT với broker `broker.emqx.io`. Từ giao diện web, người dùng có thể cài đặt thời lượng linh hoạt theo giờ, phút, giây, ra lệnh bắt đầu, hủy phiên, đặt lịch khóa và tra cứu lịch sử kèm số lần vi phạm của từng phiên.
+3. **Điều khiển và giám sát từ xa qua Node-RED Dashboard:** Thiết bị trao đổi dữ liệu JSON thời gian thực qua giao thức MQTT với broker `broker.emqx.io`. Trên giao diện web, người dùng có thể cài đặt thời lượng linh hoạt theo giờ, phút, giây, ra lệnh bắt đầu hoặc hủy phiên; đồng thời phụ huynh có thể giám sát trạng thái cất điện thoại của con từ xa, nhận cảnh báo vi phạm tức thời và xem lại lịch sử từng phiên học.
 
 ---
 
@@ -37,12 +37,13 @@ Hệ thống vận hành đồng bộ giữa phần cứng và nền tảng web:
 ### 3.1. Vấn đề thực tế
 
 1. **Mất tập trung do điện thoại thông minh:** Thói quen vô thức cầm máy kiểm tra tin nhắn hoặc mạng xã hội làm gián đoạn luồng suy nghĩ sâu trong giờ học và làm việc.
-2. **Hạn chế của các ứng dụng Pomodoro thuần phần mềm:** Người dùng có thể dễ dàng tắt ứng dụng hoặc bấm bỏ qua bộ đếm mà không có rào cản vật lý hay cơ chế ghi nhận vi phạm rõ ràng.
-3. **Lỗ hổng ở các hộp khóa đơn cảm biến:** Nếu chỉ giám sát nắp hộp mà không kiểm tra vật thể bên trong, người dùng vẫn có thể chạy bộ đếm với hộp rỗng; ngược lại nếu không đóng băng thời gian khi mở nắp thì đồng hồ vẫn trôi hết dù điện thoại đã bị lấy ra.
+2. **Hạn chế của các ứng dụng Pomodoro thuần phần mềm:** Người dùng có thể dễ dàng tắt ứng dụng hoặc bỏ qua bộ đếm mà không có rào cản vật lý hay cơ chế ghi nhận vi phạm rõ ràng.
+3. **Khó khăn của phụ huynh khi giám sát con từ xa:** Khi bận đi làm hoặc không ngồi cạnh kiểm tra, phụ huynh khó biết con có thực sự tập trung học hay vẫn mở điện thoại sử dụng ngoài giờ quy định. Các nhắc nhở bằng lời nói thiếu dữ liệu theo dõi cụ thể và dễ tạo cảm giác bị soi mói trực tiếp.
+4. **Lỗ hổng ở các hộp khóa đơn cảm biến:** Nếu chỉ giám sát nắp hộp mà không kiểm tra vật thể bên trong, người dùng vẫn có thể chạy bộ đếm với hộp rỗng; ngược lại nếu không đóng băng thời gian khi mở nắp thì đồng hồ vẫn trôi hết dù điện thoại đã bị lấy ra.
 
 ### 3.2. Mục tiêu giải pháp
 
-Xây dựng một hộp khóa tập trung nhỏ gọn, chi phí linh kiện hợp lý, đảm bảo kiểm tra đủ điều kiện trước khi khóa, phát hiện chính xác từng kiểu gian lận nhờ lọc nhiễu phần mềm, phản hồi tức thời trên màn hình tích hợp và đồng bộ đầy đủ dữ liệu lên Node-RED Dashboard.
+Xây dựng một hộp khóa tập trung nhỏ gọn, chi phí linh kiện hợp lý, đảm bảo kiểm tra đủ điều kiện trước khi khóa, phát hiện chính xác từng kiểu gian lận nhờ lọc nhiễu phần mềm, phản hồi tức thời trên màn hình tích hợp và đồng bộ đầy đủ dữ liệu lên Node-RED Dashboard để người dùng tự rèn kỷ luật hoặc phụ huynh giám sát việc sử dụng điện thoại của con từ xa theo thời gian thực.
 
 ---
 
@@ -61,7 +62,7 @@ flowchart LR
     end
 
     subgraph ACTUATORS["Khối chấp hành & Hiển thị"]
-        TFT["Màn hình ST7789 240x240<br/>Giao diện tiếng Việt<br/>SPI + GPIO 21 / 4"]
+        TFT["Màn hình GMT130-V1.0<br/>ST7789 240x240, SPI<br/>GPIO 21 / 4"]
         SERVO["Servo SG90 360°<br/>Chốt khóa cơ khí<br/>GPIO 13"]
         BUZZ["Còi Buzzer & LED<br/>Báo động & Phản hồi<br/>GPIO 25 / 2"]
     end
@@ -88,29 +89,49 @@ flowchart LR
 ## 5. Lưu Đồ Máy Trạng Thái
 
 ```mermaid
-stateDiagram-v2
-    [*] --> IDLE: Khởi động & Mở chốt
+flowchart TD
+    START([Bắt đầu]) --> IDLE
 
-    IDLE --> IDLE: Bấm Start nhưng thiếu máy<br/>hoặc nắp mở (Bíp 2 lần + WARN)
-    IDLE --> RUNNING: Đủ máy + Đóng nắp<br/>Khóa chốt SG90 & Bắt đầu đếm
+    IDLE["IDLE - Chờ sẵn sàng<br/>Mở chốt, đọc cảm biến"]
+    WARN["Cảnh báo đầu vào<br/>Bíp 2 lần, hiện bảng đỏ<br/>Gửi sự kiện WARN"]
+    RUNNING["RUNNING - Đang tập trung<br/>Khóa chốt SG90<br/>Đếm ngược và đồng bộ 1 giây"]
+    TAMPER["TAMPER - Báo động<br/>Đóng băng đồng hồ, hú còi, nháy LED<br/>LID_OPEN / LID_AND_PHONE / NO_PHONE"]
+    SUCCESS["SUCCESS - Hoàn thành<br/>Mở chốt, báo 0 lỗi hoặc có lỗi"]
+    FAILED["FAILED - Thất bại<br/>Mở chốt, bíp dài 750 ms"]
 
-    RUNNING --> TAMPER: Mở nắp > 250ms<br/>hoặc mất máy > 700ms
-    TAMPER --> TAMPER: Đóng băng đồng hồ<br/>Hú còi, nháy LED & phân loại lỗi<br/>LID_OPEN / LID_AND_PHONE / NO_PHONE
-    TAMPER --> RUNNING: Đã bỏ máy lại & đóng kín nắp<br/>ổn định >= 800ms
+    IDLE -->|"Thiếu máy hoặc mở nắp"| WARN
+    WARN -->|"Sau 1.8 giây"| IDLE
 
-    RUNNING --> SUCCESS: Đếm ngược về 00:00:00<br/>Mở chốt & phân loại 0 lỗi / có lỗi
-    RUNNING --> FAILED: Giữ nút 3s hoặc nhận lệnh ABORT
-    TAMPER --> FAILED: Giữ nút 3s hoặc nhận lệnh ABORT
+    IDLE -->|"Đủ máy và đóng nắp"| RUNNING
 
-    SUCCESS --> IDLE: Sau 10s hoặc bấm nút / RESET
-    FAILED --> IDLE: Sau 10s hoặc bấm nút / RESET
+    RUNNING -->|"Mở nắp trên 250 ms<br/>Mất máy trên 700 ms"| TAMPER
+    TAMPER -->|"Đủ máy và đóng nắp<br/>ổn định từ 800 ms"| RUNNING
+
+    RUNNING -->|"Về 00:00:00"| SUCCESS
+    RUNNING -->|"Giữ nút 3s hoặc ABORT"| FAILED
+    TAMPER -->|"Giữ nút 3s hoặc ABORT"| FAILED
+
+    SUCCESS -->|"Sau 10s, bấm nút<br/>hoặc RESET"| IDLE
+    FAILED -->|"Sau 10s, bấm nút<br/>hoặc RESET"| IDLE
+
+    classDef idle fill:#E3F2FD,stroke:#1565C0,color:#0D47A1,stroke-width:1.5px
+    classDef warn fill:#FFF8E1,stroke:#EF6C00,color:#E65100,stroke-width:1.5px
+    classDef run fill:#E8F5E9,stroke:#2E7D32,color:#1B5E20,stroke-width:1.5px
+    classDef tamper fill:#FFEBEE,stroke:#C62828,color:#B71C1C,stroke-width:1.5px
+    classDef fail fill:#FCE4EC,stroke:#AD1457,color:#880E4F,stroke-width:1.5px
+
+    class IDLE idle
+    class WARN warn
+    class RUNNING,SUCCESS run
+    class TAMPER tamper
+    class FAILED fail
 ```
 
 ---
 
 ## 6. Tính Năng Kỹ Thuật Nổi Bật
 
-- **Kiểm tra điều kiện đầu vào chặt chẽ:** Chỉ cho phép khóa chốt khi thỏa mãn đồng thời hai điều kiện: khoảng cách HC-SR04 nằm trong vùng `0.5 cm` đến `< 13.8 cm` (đáy hộp rỗng `14.5 cm`) và cảm biến MH-B báo nắp đã đóng kín. Nếu thiếu một trong hai, hộp phát 2 tiếng bíp, hiện cảnh báo đỏ trong `1.8` giây và đẩy thông báo `WARN` lên Dashboard.
+- **Kiểm tra điều kiện đầu vào chặt chẽ:** Chỉ cho phép khóa chốt khi thỏa mãn đồng thời hai điều kiện: khoảng cách HC-SR04 nằm trong vùng `0.5 cm` đến dưới `13.8 cm` (đáy hộp rỗng `14.5 cm`) và cảm biến MH-B báo nắp đã đóng kín. Nếu thiếu một trong hai, hộp phát 2 tiếng bíp, hiện cảnh báo đỏ trong `1.8` giây và đẩy thông báo `WARN` lên Dashboard.
 - **Lọc nhiễu cảm biến đa tầng:**
   - Cảm biến siêu âm HC-SR04 lấy mẫu mỗi `100 ms` và đưa qua bộ lọc trung vị 5 mẫu để loại bỏ các xung nhiễu đơn lẻ.
   - Áp dụng ngưỡng thời gian xác nhận riêng cho từng tình huống: mở nắp `250 ms`, mất điện thoại lúc đang chạy `700 ms`, rút máy khi đang mở nắp `400 ms` và yêu cầu phục hồi ổn định liên tục `800 ms` mới tắt báo động.
@@ -120,7 +141,7 @@ stateDiagram-v2
   - **Hoàn thành có lỗi:** Khung viền cam, bíp 2 tiếng, thống kê rõ tổng số lần vi phạm và số lần lấy điện thoại ra khỏi hộp.
 - **Hủy phiên khẩn cấp có thanh tiến trình:** Khi đang ở trạng thái chạy, nhấn giữ nút vật lý quá `300 ms` sẽ hiện thanh tiến trình màu đỏ tăng dần tới 100%; giữ đủ `3 giây` sẽ mở chốt, phát 1 tiếng bíp dài `750 ms` và ghi nhận phiên `FAILED`.
 - **Điều khiển servo SG90 360 độ chính xác bằng xung 50 Hz:** Xuất trực tiếp chu kỳ `20 ms` với xung khóa `1000 µs`, xung mở `2000 µs`, kết hợp 4 xung phanh dừng `1500 µs` rồi cắt tín hiệu về `0 V` để chống trôi trục. Hỗ trợ lệnh căn góc và chỉnh nhanh thời gian trực tiếp qua Serial Monitor ở chế độ chờ (`+ms`, `-ms`, `L <ms>`, `O <ms>`, `t <phút>` hoặc `t <giây>s`).
-- **Tối ưu ổn định kết nối mạng:** Tự động kiểm tra và kết nối lại Wi-Fi/MQTT mỗi 5 giây không gây đứng vòng lặp chính, hiển thị trực quan trạng thái `W/MQTT` trên thanh tiêu đề màn hình ST7789.
+- **Tối ưu ổn định kết nối mạng:** Tự động kiểm tra và kết nối lại Wi-Fi/MQTT mỗi 5 giây không gây đứng vòng lặp chính, hiển thị trực quan trạng thái `W/MQTT` trên thanh tiêu đề màn hình `GMT130-V1.0`.
 
 ---
 
@@ -128,22 +149,22 @@ stateDiagram-v2
 
 ### 7.1. Bảng linh kiện sử dụng
 
-| Tên linh kiện | Thông số kỹ thuật | Số lượng | Vai trò trong hệ thống |
-| :--- | :--- | :---: | :--- |
-| **ESP32 DevKit V1** | Vi xử lý 2 nhân 240 MHz, Wi-Fi 2.4 GHz, 30 chân | 1 | Bộ điều khiển trung tâm, xử lý máy trạng thái và kết nối MQTT |
-| **Màn hình IPS ST7789** | 1.3 inch, độ phân giải 240×240, giao tiếp SPI | 1 | Hiển thị giao diện tiếng Việt, đồng hồ, cảm biến và cảnh báo |
-| **Cảm biến siêu âm HC-SR04** | Tầm đo 2–400 cm, nguồn 5V DC | 1 | Phát hiện có hoặc không có điện thoại bên trong lòng hộp |
-| **Cảm biến hồng ngoại MH-B** | Module dò vật cản điều chỉnh ngưỡng bằng biến trở | 1 | Giám sát trạng thái đóng hoặc mở của nắp hộp |
-| **Servo SG90 360°** | Xoay liên tục, nguồn 5V, điều khiển xung 50 Hz | 1 | Đóng và mở chốt khóa cơ khí của nắp hộp |
-| **Còi Buzzer tích cực** | Module kích mức thấp, nguồn 3.3V–5V | 1 | Phát âm thanh xác nhận thao tác và hú còi báo động |
-| **Nút bấm cơ học** | Nút nhấn nhả 2 chân | 1 | Bắt đầu phiên, reset màn hình kết quả và giữ 3 giây để hủy sớm |
+| Hình ảnh | Tên linh kiện | Thông số kỹ thuật | Số lượng | Vai trò trong hệ thống |
+| :---: | :--- | :--- | :---: | :--- |
+| <img src="docs/images/esp32.jpg" width="110" alt="ESP32 DevKit V1" /> | **ESP32 DevKit V1** | Vi xử lý 2 nhân 240 MHz, Wi-Fi 2.4 GHz, 30 chân | 1 | Bộ điều khiển trung tâm, xử lý máy trạng thái và kết nối MQTT |
+| <img src="docs/images/gmt130-st7789.jpg" width="110" alt="Màn hình GMT130-V1.0" /> | **Màn hình IPS 1.3 inch GMT130-V1.0** | Độ phân giải 240×240, chip điều khiển ST7789, giao tiếp SPI | 1 | Hiển thị giao diện tiếng Việt, đồng hồ, cảm biến và cảnh báo |
+| <img src="docs/images/hc-sr04.jpg" width="110" alt="Cảm biến HC-SR04" /> | **Cảm biến siêu âm HC-SR04** | Tầm đo 2–400 cm, nguồn 5V DC | 1 | Phát hiện có hoặc không có điện thoại bên trong lòng hộp |
+| <img src="docs/images/mh-b.jpg" width="110" alt="Cảm biến hồng ngoại MH-B" /> | **Cảm biến hồng ngoại MH-B** | Module dò vật cản chỉnh ngưỡng bằng biến trở | 1 | Giám sát trạng thái đóng hoặc mở của nắp hộp |
+| <img src="docs/images/servo-sg90.jpg" width="110" alt="Servo SG90 360 độ" /> | **Servo SG90 360°** | Xoay liên tục, nguồn 5V, điều khiển xung 50 Hz | 1 | Đóng và mở chốt khóa cơ khí của nắp hộp |
+| <img src="docs/images/buzzer.jpg" width="110" alt="Còi Buzzer tích cực" /> | **Còi Buzzer tích cực** | Module kích mức thấp, nguồn 3.3V–5V | 1 | Phát âm thanh xác nhận thao tác và hú còi báo động |
+| <img src="docs/images/button.jpg" width="110" alt="Nút bấm cơ học" /> | **Nút bấm cơ học** | Nút nhấn nhả 2 chân | 1 | Bắt đầu phiên, reset màn kết quả và giữ 3 giây để hủy sớm |
 
 ### 7.2. Bảng phân bổ chân GPIO trên ESP32
 
 | Linh kiện | Chân linh kiện | Chân ESP32 | Chế độ cấu hình | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
-| **ST7789** | `SCL` / `SDA` | `GPIO 18` / `GPIO 23` | SPI phần cứng | Bus VSPI mặc định của ESP32 (`SPI_MODE3`) |
-| **ST7789** | `DC` / `RES` | `GPIO 21` / `GPIO 4` | `OUTPUT` | Không dùng chân `CS` (`TFT_CS = -1`) |
+| **GMT130-V1.0 / ST7789** | `SCL` / `SDA` | `GPIO 18` / `GPIO 23` | SPI phần cứng | Bus VSPI mặc định của ESP32 (`SPI_MODE3`) |
+| **GMT130-V1.0 / ST7789** | `DC` / `RES` | `GPIO 21` / `GPIO 4` | `OUTPUT` | Không dùng chân `CS` (`TFT_CS = -1`) |
 | **HC-SR04** | `TRIG` / `ECHO` | `GPIO 5` / `GPIO 19` | `OUTPUT` / `INPUT` | Cấp nguồn `5V`, lọc trung vị 5 mẫu |
 | **Hồng ngoại MH-B** | `OUT` | `GPIO 26` | `INPUT_PULLUP` | Mức `LOW` tương ứng nắp đã đóng |
 | **Servo SG90 360°** | `SIGNAL` | `GPIO 13` | `OUTPUT` | Dây nguồn đỏ cấp vào `VIN / 5V`, nâu nối `GND` |
@@ -204,7 +225,7 @@ Thiết bị kết nối tới broker `broker.emqx.io` cổng `1883` và sử d�
 ```text
 IOT-POMODORO-LOCK-BOX/
 ├── docs/
-│   └── images/            # Hình ảnh phần cứng thực tế và ảnh chụp Dashboard
+│   └── images/            # Ảnh từng linh kiện, ảnh hộp thực tế và ảnh Dashboard
 ├── firmware/
 │   └── main.cpp           # Mã nguồn firmware ESP32 đầy đủ
 ├── nodered/
@@ -214,7 +235,7 @@ IOT-POMODORO-LOCK-BOX/
 
 ### 9.2. Công nghệ và thư viện
 
-- **Firmware:** C++ trên nền tảng Arduino cho ESP32 (biên dịch qua PlatformIO hoặc Arduino IDE).
+- **Firmware:** C++ trên nền tảng Arduino cho ESP32, biên dịch qua PlatformIO hoặc Arduino IDE.
 - **Thư viện chính:** `WiFi`, `PubSubClient`, `ArduinoJson`, `Adafruit_GFX`, `Adafruit_ST7789`, `U8g2_for_Adafruit_GFX`.
 - **Truyền thông & Giao diện web:** Giao thức MQTT qua EMQX Broker và Node-RED Dashboard.
 
@@ -231,7 +252,7 @@ IOT-POMODORO-LOCK-BOX/
    - `PHONE_DIST_MAX_CM` (mặc định `13.8f` cm theo chiều sâu lòng hộp)
    - `lockSpinMs`, `openSpinMs` (thời gian xoay chốt SG90 360°, mặc định `300 ms`)
 4. Chọn bo mạch `ESP32 Dev Module`, biên dịch và nạp chương trình qua cổng USB.
-5. Mở Serial Monitor tốc độ `115200` baud khi hộp ở trạng thái chờ nếu cần căn nhanh chốt servo bằng các lệnh `+20`, `-20`, `L 300`, `O 300` hoặc đặt nhanh thời gian test bằng `t 10s`.
+5. Mở Serial Monitor tốc độ `115200` baud khi hộp ở trạng thái chờ nếu cần căn nhanh chốt servo bằng các lệnh `+20`, `-20`, `L 300`, `O 300` hoặc đặt nhanh thời gian kiểm thử bằng `t 10s`.
 
 ### 10.2. Triển khai Node-RED Dashboard
 
@@ -244,15 +265,15 @@ IOT-POMODORO-LOCK-BOX/
 
 ## 11. Kịch Bản Kiểm Thử Thực Tế
 
-| Mã | Kịch bản kiểm thử | Thao tác thực hiện | Kết quả đạt được | Đánh giá |
+| Mã | Kịch bản kiểm thử | Thao tác thực hiện | Kết quả đạt được | Đánh&nbsp;giá |
 | :--- | :--- | :--- | :--- | :---: |
-| **TC-01** | Chặn khóa khi thiếu điện thoại | Đóng nắp hộp rỗng, bấm nút bắt đầu | Hộp bíp 2 lần, hiện cảnh báo đỏ `Chưa có điện thoại!`, không khóa chốt và đẩy cảnh báo `WARN` | Đạt |
-| **TC-02** | Chặn khóa khi mở nắp | Đặt điện thoại vào hộp, để mở nắp và bấm nút | Hộp bíp 2 lần, hiện cảnh báo `Chưa đóng nắp hộp!`, không khóa chốt và đồng bộ lên Dashboard | Đạt |
-| **TC-03** | Hoàn thành chuẩn 0 lỗi | Đặt máy, đóng nắp, chạy hết phiên | Chốt tự khóa rồi tự mở khi về `00:00:00`, bíp 3 lần, màn hình báo `HOÀN THÀNH XUẤT SẮC!` | Đạt |
-| **TC-04** | Báo động cậy nắp | Đang chạy thì mở nắp hộp rồi đóng lại | Đồng hồ đóng băng ngay sau `250 ms`, còi hú, báo `LID_OPEN`, đóng nắp kín đủ `800 ms` sẽ đếm tiếp | Đạt |
-| **TC-05** | Báo động lấy máy & đóng nắp rỗng | Mở nắp rút điện thoại, thử đóng nắp rỗng rồi mới trả máy lại | Chuyển liên tiếp `LID_OPEN` → `LID_AND_PHONE` → `NO_PHONE`, giữ còi hú và đóng băng đồng hồ cho tới khi đủ cả máy và nắp; hết giờ báo `HOÀN THÀNH (CÓ LỖI)` | Đạt |
-| **TC-06** | Hủy phiên sớm bằng nút cứng | Đang chạy, nhấn giữ nút vật lý 3 giây | Hiện thanh tiến trình hủy màu đỏ, đủ 3 giây mở chốt, bíp dài `750 ms` và ghi nhận `FAILED` | Đạt |
-| **TC-07** | Điều khiển từ xa qua Dashboard | Đổi thời gian, bấm bắt đầu và hủy phiên trực tiếp trên web | ESP32 nhận lệnh qua `pomo_box_01/cmd`, phản hồi tức thời trên ST7789 và cập nhật bảng lịch sử | Đạt |
+| **TC&#8209;01** | Chặn khóa khi thiếu điện thoại | Đóng nắp hộp rỗng, bấm nút bắt đầu | Hộp bíp 2 lần, hiện cảnh báo đỏ `Chưa có điện thoại!`, không khóa chốt và đẩy cảnh báo `WARN` | Đạt |
+| **TC&#8209;02** | Chặn khóa khi mở nắp | Đặt điện thoại vào hộp, để mở nắp và bấm nút | Hộp bíp 2 lần, hiện cảnh báo `Chưa đóng nắp hộp!`, không khóa chốt và đồng bộ lên Dashboard | Đạt |
+| **TC&#8209;03** | Hoàn thành chuẩn 0 lỗi | Đặt máy, đóng nắp, chạy hết phiên | Chốt tự khóa rồi tự mở khi về `00:00:00`, bíp 3 lần, màn hình báo `HOÀN THÀNH XUẤT SẮC!` | Đạt |
+| **TC&#8209;04** | Báo động cậy nắp | Đang chạy thì mở nắp hộp rồi đóng lại | Đồng hồ đóng băng ngay sau <code>250&nbsp;ms</code>, còi hú, báo `LID_OPEN`, đóng nắp kín đủ <code>800&nbsp;ms</code> sẽ đếm tiếp | Đạt |
+| **TC&#8209;05** | Báo động lấy máy & đóng nắp rỗng | Mở nắp rút điện thoại, thử đóng nắp rỗng rồi mới trả máy lại | Chuyển liên tiếp `LID_OPEN` → `LID_AND_PHONE` → `NO_PHONE`, giữ còi hú và đóng băng đồng hồ cho tới khi đủ cả máy và nắp; hết giờ báo `HOÀN THÀNH (CÓ LỖI)` | Đạt |
+| **TC&#8209;06** | Hủy phiên sớm bằng nút cứng | Đang chạy, nhấn giữ nút vật lý 3 giây | Hiện thanh tiến trình hủy màu đỏ, đủ 3 giây mở chốt, bíp dài <code>750&nbsp;ms</code> và ghi nhận `FAILED` | Đạt |
+| **TC&#8209;07** | Điều khiển từ xa qua Dashboard | Đổi thời gian, bấm bắt đầu và hủy phiên trực tiếp trên web | ESP32 nhận lệnh qua `pomo_box_01/cmd`, phản hồi tức thời trên `GMT130-V1.0` và cập nhật bảng lịch sử | Đạt |
 
 ---
 
@@ -260,13 +281,13 @@ IOT-POMODORO-LOCK-BOX/
 
 | Thông số | Giá trị thực tế | Ghi chú |
 | :--- | :--- | :--- |
-| Chu kỳ đo cảm biến HC-SR04 | `100 ms` | Lọc trung vị 5 mẫu gần nhất |
-| Ngưỡng nhận diện điện thoại | `0.5 cm` đến `< 13.8 cm` | Đo với đáy hộp rỗng `14.5 cm` |
-| Thời gian giữ nút hủy phiên | `3000 ms` | Bắt đầu vẽ thanh tiến trình sau `300 ms` |
-| Ngưỡng chống nhiễu báo động | `250 ms` / `700 ms` / `400 ms` | Tương ứng mở nắp, mất máy lúc chạy, rút máy lúc mở nắp |
-| Thời gian xác nhận phục hồi | `800 ms` | Đủ cả nắp đóng và điện thoại mới tắt báo động |
-| Chu kỳ đồng bộ trạng thái MQTT | `1000 ms` | Kèm gửi tức thời mỗi khi có sự kiện hoặc đổi trạng thái |
-| Thời gian hiển thị màn kết quả | `10000 ms` | Tự quay về màn chờ hoặc bấm nút để về ngay |
+| Chu kỳ đo cảm biến HC-SR04 | <code>100&nbsp;ms</code> | Lọc trung vị 5 mẫu gần nhất |
+| Ngưỡng nhận diện điện thoại | `0.5 cm` đến dưới `13.8 cm` | Đo với đáy hộp rỗng `14.5 cm` |
+| Thời gian giữ nút hủy phiên | <code>3000&nbsp;ms</code> | Bắt đầu vẽ thanh tiến trình sau <code>300&nbsp;ms</code> |
+| Ngưỡng chống nhiễu báo động | <code>250&nbsp;ms</code> / <code>700&nbsp;ms</code> / <code>400&nbsp;ms</code> | Tương ứng mở nắp, mất máy lúc chạy, rút máy lúc mở nắp |
+| Thời gian xác nhận phục hồi | <code>800&nbsp;ms</code> | Đủ cả nắp đóng và điện thoại mới tắt báo động |
+| Chu kỳ đồng bộ trạng thái MQTT | <code>1000&nbsp;ms</code> | Kèm gửi tức thời mỗi khi có sự kiện hoặc đổi trạng thái |
+| Thời gian hiển thị màn kết quả | <code>10000&nbsp;ms</code> | Tự quay về màn chờ hoặc bấm nút để về ngay |
 
 ---
 
@@ -274,5 +295,5 @@ IOT-POMODORO-LOCK-BOX/
 
 - Bổ sung pin sạc Li-ion kèm mạch sạc và đo dung lượng pin hiển thị ngay trên thanh trạng thái để hộp hoạt động di động không phụ thuộc dây USB.
 - Chuyển kết nối MQTT sang cổng bảo mật TLS 8883 có xác thực tài khoản riêng và bổ sung cổng cấu hình Wi-Fi động thay vì nạp cứng trong mã nguồn.
-- Lưu trữ lịch sử tập trung dài hạn vào cơ sở dữ liệu kết hợp thống kê biểu đồ theo ngày và tuần trên Dashboard.
+- Lưu trữ lịch sử tập trung dài hạn vào cơ sở dữ liệu kết hợp thống kê biểu đồ theo ngày và tuần trên Dashboard để phụ huynh dễ theo dõi tiến độ học tập dài ngày.
 - Thay cảm biến hồng ngoại MH-B bằng công tắc hành trình cơ học hoặc công tắc từ để miễn nhiễm hoàn toàn với ánh sáng mạnh từ môi trường ngoài.
