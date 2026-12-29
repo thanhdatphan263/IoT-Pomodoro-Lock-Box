@@ -12,11 +12,11 @@
 
 - **Tên đề tài:** Hộp Khóa Tập Trung Pomodoro IoT
 - **Học phần:** Phát triển ứng dụng IoT (`PHY3640`)
-- **Sinh viên thực hiện:** Nguyễn Quốc Huy — MSV: `23001614` ([@TuiHuyy](https://github.com/TuiHuyy))
-- **Lớp / Đơn vị:** K68 Máy tính và Khoa học thông tin — Khoa Toán - Cơ - Tin học, Trường Đại học Khoa học Tự nhiên, ĐHQGHN
+- **Sinh viên thực hiện:** Phan Thành Đạt - MSV: `23001595` 
+- **Lớp / Đơn vị:** K68 Kỹ thuật Điện tử và Tin học - Khoa Vật lý, Trường Đại học Khoa học Tự nhiên, ĐHQGHN
 - **Giảng viên hướng dẫn:** Nguyễn Anh Tuấn
-- **Kho lưu trữ:** https://github.com/TuiHuyy/IOT-POMODORO-LOCK-BOX
-- **Video minh họa hoạt động:** *(Cập nhật link YouTube tại đây)*
+- **Kho lưu trữ:** https://github.com/thanhdatphan263/IoT-Pomodoro-Lock-Box
+- **Video minh họa hoạt động:** *https://drive.google.com/drive/u/1/folders/1rhRuUBqsJ9-9mixpIEoSOtSJJHyyc650*
 
 ---
 
