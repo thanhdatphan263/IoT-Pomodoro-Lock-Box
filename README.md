@@ -184,6 +184,7 @@ flowchart TD
   <img src="docs/images/hardware-2.jpg" height="210" alt="Chốt khóa Servo SG90 bên trong hộp" />
   <img src="docs/images/hardware-3.jpg" height="210" alt="Cảm biến siêu âm HC-SR04 và hồng ngoại MH-B" />
 </p>
+
 ### 7.4. Giao diện dashboard
 
  <img src="docs/images/dashboard.png" width="400" alt="Giao diện Node-RED Dashboard tổng quan" />
