@@ -175,9 +175,9 @@ flowchart TD
 ### 7.3. Hình ảnh phần cứng thực tế
 
 <p align="center">
-  <img src="docs/images/hardware-1.jpg" width="260" alt="Toàn cảnh hộp Pomodoro" />
-  <img src="docs/images/hardware-2.jpg" width="260" alt="Bên trong hộp Pomodoro" />
-  <img src="docs/images/hardware-3.jpg" width="260" alt="Bên trong hộp Pomodoro" />
+  <img src="docs/images/hardware-1.png" width="260" alt="Toàn cảnh hộp Pomodoro" />
+  <img src="docs/images/hardware-2.png" width="260" alt="Bên trong hộp Pomodoro" />
+  <img src="docs/images/hardware-3.png" width="260" alt="Bên trong hộp Pomodoro" />
 </p>
 
 ### 7.4. Giao diện dashboard
