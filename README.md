@@ -158,6 +158,8 @@ flowchart TD
 | <img src="docs/images/servo-sg90.jpg" width="110" alt="Servo SG90 360 độ" /> | **Servo SG90 360°** | Xoay liên tục, nguồn 5V, điều khiển xung 50 Hz | 1 | Đóng và mở chốt khóa cơ khí của nắp hộp |
 | <img src="docs/images/buzzer.jpg" width="110" alt="Còi Buzzer tích cực" /> | **Còi Buzzer tích cực** | Module kích mức thấp, nguồn 3.3V–5V | 1 | Phát âm thanh xác nhận thao tác và hú còi báo động |
 | <img src="docs/images/button.jpg" width="110" alt="Nút bấm cơ học" /> | **Nút bấm cơ học** | Nút nhấn nhả 2 chân | 1 | Bắt đầu phiên, reset màn kết quả và giữ 3 giây để hủy sớm |
+| <img src="docs/images/tu.jpg" width="110" alt="Tụ hóa 470 µF" /> | **Tụ hóa 470 µF** | Tụ phân cực, lọc nguồn 5V | 1 | Lọc nhiễu và chống sụt áp gây reset ESP32 khi servo SG90 quay hoặc bật Wi-Fi |
+| <img src="docs/images/tro.jpg" width="110" alt="Điện trở cầu phân áp" /> | **Điện trở cầu phân áp** | 1 kΩ (R1) & 2 kΩ (R2), 1/4W | 2 | Hạ mức logic chân `ECHO` của HC-SR04 từ 5V xuống ~3.3V cho `GPIO 19` |
 
 ### 7.2. Bảng phân bổ chân GPIO trên ESP32
 
@@ -165,14 +167,15 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- |
 | **GMT130-V1.0 / ST7789** | `SCL` / `SDA` | `GPIO 18` / `GPIO 23` | SPI phần cứng | Bus VSPI mặc định của ESP32 (`SPI_MODE3`) |
 | **GMT130-V1.0 / ST7789** | `DC` / `RES` | `GPIO 21` / `GPIO 4` | `OUTPUT` | Không dùng chân `CS` (`TFT_CS = -1`) |
-| **HC-SR04** | `TRIG` / `ECHO` | `GPIO 5` / `GPIO 19` | `OUTPUT` / `INPUT` | Cấp nguồn `5V`, lọc trung vị 5 mẫu |
+| **HC-SR04** | `TRIG` | `GPIO 5` | `OUTPUT` | Cấp nguồn `5V`, phát xung đo khoảng cách (lọc trung vị 5 mẫu) |
+| **HC-SR04** | `ECHO` | `GPIO 19` *(qua cầu phân áp)* | `INPUT` | Đi qua cầu phân áp `R1 / R2` để hạ mức logic từ `5V` xuống `~3.3V` |
+| **Cầu phân áp (`R1`, `R2`)** | `R1` (`1 kΩ`) / `R2` (`2 kΩ`) | `GPIO 19` & `GND` | Mạch phân áp | `R1` nối tiếp từ `ECHO` vào `GPIO 19`; `R2` nối từ `GPIO 19` xuống `GND` |
 | **Hồng ngoại MH-B** | `OUT` | `GPIO 26` | `INPUT_PULLUP` | Mức `LOW` tương ứng nắp đã đóng |
 | **Servo SG90 360°** | `SIGNAL` | `GPIO 13` | `OUTPUT` | Dây nguồn đỏ cấp vào `VIN / 5V`, nâu nối `GND` |
+| **Tụ hóa `470 µF`** | Chân `(+)` / `(-)` | `VIN (5V)` / `GND` | Lọc nguồn | Mắc song song nguồn `5V`, chống sụt áp cho ESP32 khi servo hoạt động *(chân dài `+` vào `5V`, chân ngắn có sọc `-` vào `GND`)* |
 | **Còi Buzzer** | `I/O` | `GPIO 25` | `OUTPUT` | Kích mức thấp (`BUZZER_ACTIVE_LOW = true`) |
 | **Nút nhấn vật lý** | `PIN` | `GPIO 14` | `INPUT_PULLUP` | Chân còn lại nối `GND`, chống dội `40 ms` |
 | **LED báo động** | LED tích hợp | `GPIO 2` | `OUTPUT` | Nhấp nháy chu kỳ `180 ms` khi đang báo động |
-| **Tụ hóa 470 µF** | Tụ phân cực, lọc nguồn 5V | 1 | Lọc nhiễu và chống sụt áp gây reset ESP32 khi servo SG90 quay hoặc bật Wi-Fi |
-| **Điện trở cầu phân áp** | 1 kΩ (R1) & 2 kΩ (R2), 1/4W | 2 | Hạ mức logic chân `ECHO` của HC-SR04 từ 5V xuống ~3.3V cho `GPIO 19` |
 
 ### 7.3. Hình ảnh phần cứng thực tế
 
@@ -181,7 +184,6 @@ flowchart TD
   <img src="docs/images/hardware-2.jpg" height="210" alt="Chốt khóa Servo SG90 bên trong hộp" />
   <img src="docs/images/hardware-3.jpg" height="210" alt="Cảm biến siêu âm HC-SR04 và hồng ngoại MH-B" />
 </p>
-
 ### 7.4. Giao diện dashboard
 
  <img src="docs/images/dashboard.png" width="400" alt="Giao diện Node-RED Dashboard tổng quan" />
