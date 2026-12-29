@@ -171,13 +171,15 @@ flowchart TD
 | **Còi Buzzer** | `I/O` | `GPIO 25` | `OUTPUT` | Kích mức thấp (`BUZZER_ACTIVE_LOW = true`) |
 | **Nút nhấn vật lý** | `PIN` | `GPIO 14` | `INPUT_PULLUP` | Chân còn lại nối `GND`, chống dội `40 ms` |
 | **LED báo động** | LED tích hợp | `GPIO 2` | `OUTPUT` | Nhấp nháy chu kỳ `180 ms` khi đang báo động |
+| **Tụ hóa 470 µF** | Tụ phân cực, lọc nguồn 5V | 1 | Lọc nhiễu và chống sụt áp gây reset ESP32 khi servo SG90 quay hoặc bật Wi-Fi |
+| **Điện trở cầu phân áp** | 1 kΩ (R1) & 2 kΩ (R2), 1/4W | 2 | Hạ mức logic chân `ECHO` của HC-SR04 từ 5V xuống ~3.3V cho `GPIO 19` |
 
 ### 7.3. Hình ảnh phần cứng thực tế
 
 <p align="center">
-  <img src="docs/images/hardware-1.jpg" width="260" alt="Toàn cảnh hộp Pomodoro" />
-  <img src="docs/images/hardware-2.jpg" width="260" alt="Bên trong hộp Pomodoro" />
-  <img src="docs/images/hardware-3.jpg" width="260" alt="Bên trong hộp Pomodoro" />
+  <img src="docs/images/hardware-1.jpg" height="210" alt="Toàn cảnh hộp và mạch điều khiển" />
+  <img src="docs/images/hardware-2.jpg" height="210" alt="Chốt khóa Servo SG90 bên trong hộp" />
+  <img src="docs/images/hardware-3.jpg" height="210" alt="Cảm biến siêu âm HC-SR04 và hồng ngoại MH-B" />
 </p>
 
 ### 7.4. Giao diện dashboard
