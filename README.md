@@ -324,10 +324,10 @@ IOT-POMODORO-LOCK-BOX/
 
 ## 15. Tài Liệu Tham Khảo
 
-1. **Espressif Systems** — Kho mã nguồn và tài liệu lập trình ESP32 trên nền tảng Arduino: [Arduino Core for ESP32](https://github.com/espressif/arduino-esp32)
-2. **PlatformIO** — Tài liệu hướng dẫn cấu hình môi trường, quản lý thư viện và biên dịch firmware nhúng: [PlatformIO Documentation](https://docs.platformio.org/)
-3. **Adafruit Industries** — Thư viện điều khiển màn hình màu IPS ST7789 giao tiếp SPI: [Adafruit ST7735 & ST7789 Library](https://github.com/adafruit/Adafruit-ST7735-Library)
-4. **Olikraus** — Thư viện mở rộng hỗ trợ hiển thị font chữ tiếng Việt UTF-8 trên màn hình TFT: [U8g2 for Adafruit GFX](https://github.com/olikraus/U8g2_for_Adafruit_GFX)
-5. **Nick O'Leary** — Thư viện kết nối và truyền nhận bản tin giao thức MQTT cho vi điều khiển: [PubSubClient](https://github.com/knolleary/pubsubclient)
-6. **Benoît Blanchon** — Tài liệu và thư viện đóng gói, phân tích chuỗi JSON trên hệ thống nhúng: [ArduinoJson](https://arduinojson.org/)
-7. **OpenJS Foundation** — Nền tảng luồng xử lý IoT và gói giao diện điều khiển web thời gian thực: [Node-RED](https://nodered.org/) & [Node-RED Dashboard](https://github.com/node-red/node-red-dashboard)
+1. **Espressif Systems** - Kho mã nguồn và tài liệu lập trình ESP32 trên nền tảng Arduino: [Arduino Core for ESP32](https://github.com/espressif/arduino-esp32)
+2. **PlatformIO** - Tài liệu hướng dẫn cấu hình môi trường, quản lý thư viện và biên dịch firmware nhúng: [PlatformIO Documentation](https://docs.platformio.org/)
+3. **Adafruit Industries** - Thư viện điều khiển màn hình màu IPS ST7789 giao tiếp SPI: [Adafruit ST7735 & ST7789 Library](https://github.com/adafruit/Adafruit-ST7735-Library)
+4. **Olikraus** - Thư viện mở rộng hỗ trợ hiển thị font chữ tiếng Việt UTF-8 trên màn hình TFT: [U8g2 for Adafruit GFX](https://github.com/olikraus/U8g2_for_Adafruit_GFX)
+5. **Nick O'Leary** - Thư viện kết nối và truyền nhận bản tin giao thức MQTT cho vi điều khiển: [PubSubClient](https://github.com/knolleary/pubsubclient)
+6. **Benoît Blanchon** - Tài liệu và thư viện đóng gói, phân tích chuỗi JSON trên hệ thống nhúng: [ArduinoJson](https://arduinojson.org/)
+7. **OpenJS Foundation** - Nền tảng luồng xử lý IoT và gói giao diện điều khiển web thời gian thực: [Node-RED](https://nodered.org/) & [Node-RED Dashboard](https://github.com/node-red/node-red-dashboard)
