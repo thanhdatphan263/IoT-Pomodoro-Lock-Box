@@ -279,7 +279,7 @@ IOT-POMODORO-LOCK-BOX/
 | **TC&#8209;06** | Hủy phiên sớm bằng nút cứng | Đang chạy, nhấn giữ nút vật lý 3 giây | Hiện thanh tiến trình hủy màu đỏ, đủ 3 giây mở chốt, bíp dài <code>750&nbsp;ms</code> và ghi nhận `FAILED` | Đạt |
 | **TC&#8209;07** | Điều khiển từ xa qua Dashboard | Đổi thời gian, bấm bắt đầu và hủy phiên trực tiếp trên web | ESP32 nhận lệnh qua `pomo_box_01/cmd`, phản hồi tức thời trên `GMT130-V1.0` và cập nhật bảng lịch sử | Đạt |
 
-### 11.2. Hình ảnh giao diện Node-RED Dashboard thực tế
+### 11.2. Một số hình ảnh giao diện Node-RED Dashboard thực tế
 
 | Tổng quan / Đang tập trung | Hoàn thành xuất sắc (TC&#8209;03) |
 | :---: | :---: |
