@@ -8,8 +8,8 @@
 #include <U8g2_for_Adafruit_GFX.h>
 
 // ================= CẤU HÌNH CẦN ĐIỀN TRƯỚC KHI UPLOAD =================
-const char* WIFI_SSID    = "TP-LINK_EBD178";
-const char* WIFI_PASS    = "06686505";
+const char* WIFI_SSID    = "TEN_WIFI";
+const char* WIFI_PASS    = "MAT_KHAU_WIFI";
 
 const char* MQTT_BROKER  = "broker.emqx.io";
 const int   MQTT_PORT    = 1883;

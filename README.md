@@ -245,7 +245,7 @@ IOT-POMODORO-LOCK-BOX/
 
 ### 10.1. Nạp Firmware cho ESP32
 
-1. Mở mã nguồn `firmware/main.cpp` bằng PlatformIO trên VS Code hoặc Arduino IDE.
+1. Mở mã nguồn `src/main.cpp` bằng PlatformIO trên VS Code hoặc Arduino IDE.
 2. Cài đặt đầy đủ các thư viện liệt kê ở mục 9.2.
 3. Chỉnh lại thông tin mạng Wi-Fi, địa chỉ broker MQTT và các tham số căn chỉnh tại phần đầu file nếu cần:
    - `WIFI_SSID`, `WIFI_PASS`

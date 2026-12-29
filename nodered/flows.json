@@ -1,0 +1,1112 @@
+[
+    {
+        "id": "f015201867fde98a",
+        "type": "tab",
+        "label": "tdat1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a8eb5fd51f9e7b1b",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ebe873cea28efd11",
+        "type": "tab",
+        "label": "Pomodoro Box MQTT",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "46b98b3cdfea0144",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "67576b9982149d78",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "9cc07113cf1d7d9f",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "46b98b3cdfea0144",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "mqtt_broker_emqx",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "tab_pomo",
+        "type": "ui_tab",
+        "name": "Hộp Pomodoro IoT",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "grp_banner",
+        "type": "ui_group",
+        "name": "Thông báo sự kiện",
+        "tab": "tab_pomo",
+        "order": 1,
+        "disp": false,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "grp_status",
+        "type": "ui_group",
+        "name": "Trạng thái hộp & Đồng hồ",
+        "tab": "tab_pomo",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_ctrl",
+        "type": "ui_group",
+        "name": "Điều khiển & Hẹn giờ",
+        "tab": "tab_pomo",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_log",
+        "type": "ui_group",
+        "name": "Lịch sử hoạt động",
+        "tab": "tab_pomo",
+        "order": 4,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "3d90f47abcd4d0f4",
+        "type": "ui_group",
+        "name": "Bảng điều khiển chính",
+        "tab": "tab_pomo",
+        "order": 1,
+        "disp": false,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "f2cef79350d54d5b",
+        "type": "ui_group",
+        "name": "Thống kê hiệu suất",
+        "tab": "tab_pomo",
+        "order": 4,
+        "disp": true,
+        "width": "8",
+        "collapse": false
+    },
+    {
+        "id": "8e0e189e25add74c",
+        "type": "ui_group",
+        "name": "Thông báo sự kiện",
+        "tab": "tab_pomo",
+        "order": 1,
+        "disp": false,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "7cfe3ed99a2f9376",
+        "type": "ui_group",
+        "name": "Trạng thái hộp & Đồng hồ",
+        "tab": "tab_pomo",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "c752e24a1e9d368a",
+        "type": "ui_group",
+        "name": "Điều khiển & Hẹn giờ",
+        "tab": "tab_pomo",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "be088c63a9e82e1a",
+        "type": "ui_group",
+        "name": "Lịch sử hoạt động",
+        "tab": "tab_pomo",
+        "order": 4,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "5a202fba0834f640",
+        "type": "ui_group",
+        "name": "Thông báo sự kiện",
+        "tab": "tab_pomo",
+        "order": 1,
+        "disp": false,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "bbeb82358a8cffb8",
+        "type": "ui_group",
+        "name": "Trạng thái hộp & Đồng hồ",
+        "tab": "tab_pomo",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "073908132d5ce46c",
+        "type": "ui_group",
+        "name": "Điều khiển & Hẹn giờ",
+        "tab": "tab_pomo",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "e783906947a2c63a",
+        "type": "ui_group",
+        "name": "Lịch sử hoạt động",
+        "tab": "tab_pomo",
+        "order": 4,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "b5a80c87d3abb8fb",
+        "type": "ui_group",
+        "name": "Thông báo sự kiện",
+        "tab": "tab_pomo",
+        "order": 1,
+        "disp": false,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "040bd2b407efe3de",
+        "type": "ui_group",
+        "name": "Trạng thái hộp & Đồng hồ",
+        "tab": "tab_pomo",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "5785018f476020e2",
+        "type": "ui_group",
+        "name": "Điều khiển & Hẹn giờ",
+        "tab": "tab_pomo",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "918d24fcef11577c",
+        "type": "ui_group",
+        "name": "Lịch sử hoạt động",
+        "tab": "tab_pomo",
+        "order": 4,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "8761421ff5072e25",
+        "type": "ui_template",
+        "z": "ebe873cea28efd11",
+        "group": "b5a80c87d3abb8fb",
+        "name": "CSS Nền dịu, 3 Khung viền, Chống đè & Đỏ/Xanh",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n  /* Nền xám đen dịu mắt mặc định */\n  html, body,\n  body.nr-dashboard-theme,\n  body.nr-dashboard-theme md-content,\n  body.nr-dashboard-theme md-content._md {\n    background: #12161f !important;\n    color: #e6edf3 !important;\n    transition: background 0.35s ease !important;\n    font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;\n  }\n  body.nr-dashboard-theme md-content {\n    overflow-x: hidden !important;\n  }\n  body.nr-dashboard-theme md-toolbar {\n    background: #19202e !important;\n    border-bottom: 1px solid #2e3b52 !important;\n  }\n  body.nr-dashboard-theme md-toolbar .md-toolbar-tools {\n    color: #f1f5f9 !important;\n    font-weight: 700 !important;\n  }\n\n  /* Vi phạm cạy nắp / mất điện thoại (TAMPER): toàn bộ nền đỏ nhấp nháy */\n  @keyframes pomoRedFlash {\n    0%, 100% { background: #7f1018 !important; }\n    50%      { background: #b91c1c !important; }\n  }\n  body.pomo-bg-tamper,\n  body.pomo-bg-tamper md-content,\n  body.pomo-bg-tamper md-content._md {\n    background: #991b1b !important;\n    animation: pomoRedFlash 1s infinite !important;\n  }\n  body.pomo-bg-tamper md-toolbar {\n    background: #5c0a10 !important;\n  }\n  body.pomo-bg-tamper ui-card-panel {\n    outline-color: #ff5252 !important;\n  }\n\n  /* Thất bại / hủy sớm (FAILED): toàn bộ nền đỏ */\n  body.pomo-bg-failed,\n  body.pomo-bg-failed md-content,\n  body.pomo-bg-failed md-content._md {\n    background: linear-gradient(155deg, #6e0f17 0%, #991b1b 100%) !important;\n  }\n  body.pomo-bg-failed md-toolbar {\n    background: #4c0910 !important;\n  }\n  body.pomo-bg-failed ui-card-panel {\n    outline-color: #f87171 !important;\n  }\n\n  /* Hoàn thành (SUCCESS): toàn bộ nền xanh lá cây */\n  body.pomo-bg-success,\n  body.pomo-bg-success md-content,\n  body.pomo-bg-success md-content._md {\n    background: linear-gradient(145deg, #0d5c2e 0%, #15803d 55%, #16a34a 100%) !important;\n  }\n  body.pomo-bg-success md-toolbar {\n    background: #084020 !important;\n  }\n  body.pomo-bg-success ui-card-panel {\n    outline-color: #4ade80 !important;\n  }\n\n  /* Khung viền cho 3 phần */\n  body.nr-dashboard-theme ui-card-panel {\n    background: rgba(25, 32, 46, 0.96) !important;\n    outline: 1.5px solid #364561 !important;\n    outline-offset: -1.5px !important;\n    border-radius: 12px !important;\n    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36) !important;\n  }\n  body.nr-dashboard-theme ui-card-panel p.nr-dashboard-cardtitle {\n    color: #93c5fd !important;\n    font-weight: 800 !important;\n    font-size: 14px !important;\n    letter-spacing: 0.4px !important;\n    text-align: center !important;\n  }\n  body.nr-dashboard-theme .nr-dashboard-cardcontainer > * {\n    background: transparent !important;\n  }\n\n  /* Định dạng widget tối dễ nhìn, chữ nằm gọn 1 dòng */\n  body.nr-dashboard-theme md-card.nr-dashboard-text,\n  body.nr-dashboard-theme md-card.nr-dashboard-textinput {\n    background: #20293d !important;\n    border-radius: 8px !important;\n    color: #f1f5f9 !important;\n    box-shadow: none !important;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-template {\n    background: transparent !important;\n    padding: 0 !important;\n    margin: 0 !important;\n    box-shadow: none !important;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-text p.label {\n    color: #cbd5e1 !important;\n    font-size: 13.5px !important;\n    font-weight: 600 !important;\n    white-space: nowrap !important;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-text p.value {\n    color: #f8fafc !important;\n    font-size: 15px !important;\n    font-weight: 800 !important;\n    white-space: nowrap !important;\n    font-variant-numeric: tabular-nums !important;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-textinput label {\n    color: #94a3b8 !important;\n    font-size: 12px !important;\n    white-space: nowrap !important;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-textinput input {\n    color: #ffffff !important;\n    background: transparent !important;\n    font-size: 15px !important;\n    font-weight: 700 !important;\n    border-bottom-color: #4b5e80 !important;\n    caret-color: #38bdf8 !important;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-textinput input::-webkit-outer-spin-button,\n  body.nr-dashboard-theme md-card.nr-dashboard-textinput input::-webkit-inner-spin-button {\n    filter: invert(1);\n    opacity: 0.75;\n  }\n  body.nr-dashboard-theme md-card.nr-dashboard-button button.md-button {\n    border-radius: 8px !important;\n    font-weight: 700 !important;\n    font-size: 13.5px !important;\n    text-transform: none !important;\n    white-space: nowrap !important;\n  }\n</style>\n<script>\n(function() {\n  function getMaxCardBottom(panel) {\n    var cont = panel.querySelector('.nr-dashboard-cardcontainer');\n    if (!cont) return 0;\n    if (!panel.dataset.origContH && cont.offsetHeight > 0) {\n      panel.dataset.origContH = String(cont.offsetHeight);\n    }\n    var maxB = parseFloat(panel.dataset.origContH) || cont.offsetHeight || 0;\n    var cards = cont.querySelectorAll('md-card');\n    for (var i = 0; i < cards.length; i++) {\n      var b = cards[i].offsetTop + cards[i].offsetHeight;\n      if (b > maxB) maxB = b;\n    }\n    return Math.ceil(maxB);\n  }\n\n  function stretchTemplateCard(panel, targetW) {\n    panel.style.width = targetW + 'px';\n    var cont = panel.querySelector('.nr-dashboard-cardcontainer');\n    if (cont) {\n      var innerW = Math.max(200, targetW - 12);\n      cont.style.width = innerW + 'px';\n      var tpl = cont.querySelector('md-card.nr-dashboard-template');\n      if (tpl) tpl.style.width = innerW + 'px';\n    }\n  }\n\n  function fixPomoLayout() {\n    var mc = document.querySelector('.masonry-container');\n    if (!mc) return;\n    var panels = mc.querySelectorAll('ui-card-panel');\n    if (panels.length < 4) return;\n\n    var p0 = panels[0];\n    var p1 = panels[1];\n    var p2 = panels[2];\n    var p3 = panels[3];\n\n    var GAP = 16;\n    var w1 = p1.offsetWidth;\n    var w2 = p2.offsetWidth;\n    var avail = mc.parentElement ? mc.parentElement.clientWidth : window.innerWidth;\n\n    var cont1 = p1.querySelector('.nr-dashboard-cardcontainer');\n    var cont2 = p2.querySelector('.nr-dashboard-cardcontainer');\n    var hCont1 = getMaxCardBottom(p1);\n    var hCont2 = getMaxCardBottom(p2);\n    var targetContH = Math.max(hCont1, hCont2);\n\n    if (cont2 && hCont2 > cont2.offsetHeight) {\n      cont2.style.height = hCont2 + 'px';\n    }\n    if (cont1 && targetContH > 0) {\n      cont1.style.height = targetContH + 'px';\n      var tpl1 = cont1.querySelector('md-card.nr-dashboard-template');\n      if (tpl1) tpl1.style.height = targetContH + 'px';\n    }\n\n    if (avail < (w1 + w2 + GAP + 24)) {\n      var y = 0;\n      for (var k = 0; k < panels.length; k++) {\n        panels[k].style.left = '0px';\n        panels[k].style.top = y + 'px';\n        y += panels[k].offsetHeight + GAP;\n      }\n      mc.style.height = (y + 24) + 'px';\n      mc.style.transform = '';\n      return;\n    }\n\n    var totalW = w1 + GAP + w2;\n    stretchTemplateCard(p0, totalW);\n    stretchTemplateCard(p3, totalW);\n\n    var h0 = p0.offsetHeight;\n    var row2Top = h0 + GAP;\n\n    p0.style.left = '0px';\n    p0.style.top = '0px';\n\n    p1.style.left = '0px';\n    p1.style.top = row2Top + 'px';\n\n    p2.style.left = (w1 + GAP) + 'px';\n    p2.style.top = row2Top + 'px';\n\n    var row2H = Math.max(p1.offsetHeight, p2.offsetHeight);\n    var row3Top = row2Top + row2H + GAP;\n\n    p3.style.left = '0px';\n    p3.style.top = row3Top + 'px';\n\n    mc.style.height = (row3Top + p3.offsetHeight + 28) + 'px';\n\n    var shift = Math.floor((avail - totalW) / 2);\n    mc.style.transform = shift > 0 ? ('translateX(' + shift + 'px)') : '';\n  }\n\n  setInterval(fixPomoLayout, 250);\n  window.addEventListener('resize', function() {\n    setTimeout(fixPomoLayout, 200);\n  });\n})();\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "site",
+        "x": 220,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "659ca98c97d202ce",
+        "type": "mqtt in",
+        "z": "ebe873cea28efd11",
+        "name": "Nhận Status",
+        "topic": "pomo_box_01/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 110,
+        "wires": [
+            [
+                "a846700e5c85e4df"
+            ]
+        ]
+    },
+    {
+        "id": "a846700e5c85e4df",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Xử lý Status UI",
+        "func": "let d = msg.payload;\nif (typeof d === 'string') {\n    try { d = JSON.parse(d); } catch (e) { return null; }\n}\nconst state = d.state || 'IDLE';\nconst phoneOk = Number(d.phone) === 1;\nconst lidClosed = Number(d.lid_closed) === 1;\nconst locked = Number(d.locked) === 1;\nconst tamperCount = Number(d.tamper_count) || 0;\nconst reason = d.tamper_reason || '';\n\nlet st = { label: state || 'CHỜ DỮ LIỆU ESP32', badgeBg: '#475569', badgeColor: '#FFF', timeColor: '#FFF' };\nif (state === 'IDLE') {\n    st = { label: 'ĐANG CHỜ', badgeBg: '#475569', badgeColor: '#F8FAFC', timeColor: '#F8FAFC' };\n} else if (state === 'RUNNING') {\n    st = { label: 'ĐANG TẬP TRUNG', badgeBg: '#00E676', badgeColor: '#052E16', timeColor: '#69F0AE' };\n} else if (state === 'TAMPER') {\n    let lbl = 'CẢNH BÁO: CẠY NẮP HỘP!';\n    if (reason === 'LID_AND_PHONE' || (!phoneOk && !lidClosed)) lbl = 'BÁO ĐỘNG: MỞ NẮP & MẤT MÁY!';\n    else if (reason === 'NO_PHONE' || (!phoneOk && lidClosed)) lbl = 'BÁO ĐỘNG: THIẾU ĐIỆN THOẠI!';\n    st = { label: lbl, badgeBg: '#FF1744', badgeColor: '#FFFFFF', timeColor: '#FF8A80' };\n} else if (state === 'SUCCESS') {\n    if (tamperCount > 0) {\n        st = { label: `HOÀN THÀNH (CÓ ${tamperCount} LẦN GIAN LẬN)`, badgeBg: '#F59E0B', badgeColor: '#1C1400', timeColor: '#FDE68A' };\n    } else {\n        st = { label: 'HOÀN THÀNH XUẤT SẮC!', badgeBg: '#FFD600', badgeColor: '#0B3D1E', timeColor: '#FFF59D' };\n    }\n} else if (state === 'FAILED') {\n    st = { label: 'THẤT BẠI!', badgeBg: '#D50000', badgeColor: '#FFFFFF', timeColor: '#FF8A80' };\n}\n\nconst totalSec = Number(d.total_sec) || ((Number(d.total_min) || 25) * 60);\nconst remainSec = Number(d.remain_sec) || 0;\nlet pct = 0;\nif (state === 'SUCCESS') pct = 100;\nelse if (state === 'RUNNING' || state === 'TAMPER') {\n    pct = totalSec > 0 ? Math.min(100, Math.max(0, Math.round(((totalSec - remainSec) / totalSec) * 100))) : 0;\n}\nflow.set('lastTotalSec', totalSec);\nflow.set('lastTamperCount', tamperCount);\nflow.set('lastPhoneTaken', Number(d.phone_taken) || 0);\n\nconst phoneAlert = (state === 'TAMPER' && !phoneOk);\nconst lidAlert = (state === 'TAMPER' && !lidClosed);\n\nmsg.payload = {\n    state: state,\n    stateLabel: st.label,\n    badgeBg: st.badgeBg,\n    badgeColor: st.badgeColor,\n    timeColor: st.timeColor,\n    remain_str: d.remain_str || '00:25:00',\n    progressPct: pct,\n    phoneOk: phoneOk,\n    lidClosed: lidClosed,\n    locked: locked,\n    tamperCount: tamperCount,\n    phoneBg: phoneAlert ? '#4c1118' : '#20293d',\n    phoneBorder: phoneAlert ? '#FF5252' : '#364563',\n    lidBg: lidAlert ? '#4c1118' : '#20293d',\n    lidBorder: lidAlert ? '#FF5252' : '#364563',\n    distCm: (d.dist_cm !== undefined && d.dist_cm >= 0) ? Number(d.dist_cm).toFixed(1) : '--'\n};\nreturn msg;",
+        "outputs": 1,
+        "x": 310,
+        "y": 110,
+        "wires": [
+            [
+                "aa542b1ff9b9076e"
+            ]
+        ]
+    },
+    {
+        "id": "aa542b1ff9b9076e",
+        "type": "ui_template",
+        "z": "ebe873cea28efd11",
+        "group": "040bd2b407efe3de",
+        "name": "Đồng hồ & Cảm biến",
+        "order": 1,
+        "width": "12",
+        "height": "8",
+        "format": "<div style='height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:12px 10px 8px; box-sizing:border-box; text-align:center;'>\n  <div>\n    <div style='display:inline-block; padding:7px 22px; border-radius:22px; font-weight:800; font-size:13.5px; letter-spacing:0.5px; white-space:nowrap;'\n         ng-style=\"{'background': msg.payload.badgeBg || '#475569', 'color': msg.payload.badgeColor || '#FFF'}\">\n      {{msg.payload.stateLabel || 'CHỜ DỮ LIỆU ESP32'}}\n    </div>\n\n    <div style='font-size:68px; font-weight:800; margin:20px 0 12px; letter-spacing:3px; line-height:1.1; font-variant-numeric:tabular-nums;'\n         ng-style=\"{'color': msg.payload.timeColor || '#F8FAFC'}\">\n      {{msg.payload.remain_str || '00:25:00'}}\n    </div>\n\n    <div style='display:flex; align-items:center; gap:10px; margin:0 6px 8px;'>\n      <div style='flex:1; height:12px; background:#263248; border-radius:8px; overflow:hidden; border:1px solid #3c4e6e;'>\n        <div style='height:100%; background:linear-gradient(90deg,#00E676,#38BDF8); transition:width 0.35s;'\n             ng-style=\"{'width': (msg.payload.progressPct || 0) + '%'}\"></div>\n      </div>\n      <div style='font-size:13px; font-weight:800; color:#93C5FD; min-width:38px; text-align:right;'>{{msg.payload.progressPct || 0}}%</div>\n    </div>\n  </div>\n\n  <div style='display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left;'>\n    <div style='padding:14px 16px; border-radius:10px; border-width:1.5px; border-style:solid; transition:all 0.25s;'\n         ng-style=\"{'background': msg.payload.phoneBg || '#20293d', 'border-color': msg.payload.phoneBorder || '#364563'}\">\n      <div style='color:#94a3b8; font-size:11.5px; font-weight:700;'>ĐIỆN THOẠI (SR04)</div>\n      <div style='font-size:16px; font-weight:800; margin-top:6px; white-space:nowrap;' ng-style=\"{'color': msg.payload.phoneOk ? '#69F0AE' : '#FF8A80'}\">\n        {{msg.payload.phoneOk ? 'CÓ MÁY' : 'CHƯA CÓ'}} ({{msg.payload.distCm || '--'}} cm)\n      </div>\n    </div>\n    <div style='padding:14px 16px; border-radius:10px; border-width:1.5px; border-style:solid; transition:all 0.25s;'\n         ng-style=\"{'background': msg.payload.lidBg || '#20293d', 'border-color': msg.payload.lidBorder || '#364563'}\">\n      <div style='color:#94a3b8; font-size:11.5px; font-weight:700;'>NẮP HỘP (MH-B)</div>\n      <div style='font-size:16px; font-weight:800; margin-top:6px; white-space:nowrap;' ng-style=\"{'color': msg.payload.lidClosed ? '#69F0AE' : '#FF8A80'}\">\n        {{msg.payload.lidClosed ? 'ĐÃ ĐÓNG' : 'ĐANG MỞ'}}\n      </div>\n    </div>\n    <div style='background:#20293d; border:1px solid #364563; padding:14px 16px; border-radius:10px;'>\n      <div style='color:#94a3b8; font-size:11.5px; font-weight:700;'>KHÓA CHỐT (SG90)</div>\n      <div style='font-size:16px; font-weight:800; margin-top:6px; white-space:nowrap;' ng-style=\"{'color': msg.payload.locked ? '#38BDF8' : '#FBBF24'}\">\n        {{msg.payload.locked ? '🔒 ĐÃ KHÓA' : '🔓 ĐANG MỞ'}}\n      </div>\n    </div>\n    <div style='background:#20293d; border:1px solid #364563; padding:14px 16px; border-radius:10px;'>\n      <div style='color:#94a3b8; font-size:11.5px; font-weight:700;'>SỐ LẦN VI PHẠM</div>\n      <div style='font-size:16px; font-weight:800; margin-top:6px; white-space:nowrap;' ng-style=\"{'color': (msg.payload.tamperCount > 0) ? '#FF5252' : '#E2E8F0'}\">\n        {{msg.payload.tamperCount || 0}} lần\n      </div>\n    </div>\n  </div>\n</div>\n\n<script>\n(function(scope) {\n  function setPageTheme(st) {\n    var b = document.body;\n    if (!b) return;\n    b.classList.remove('pomo-bg-tamper', 'pomo-bg-failed', 'pomo-bg-success');\n    if (st === 'TAMPER') b.classList.add('pomo-bg-tamper');\n    else if (st === 'FAILED') b.classList.add('pomo-bg-failed');\n    else if (st === 'SUCCESS') b.classList.add('pomo-bg-success');\n  }\n  scope.$watch('msg', function(msg) {\n    if (msg && msg.payload && msg.payload.state) {\n      setPageTheme(msg.payload.state);\n    }\n  });\n  scope.$on('$destroy', function() { setPageTheme('IDLE'); });\n})(scope);\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "x": 540,
+        "y": 110,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e3f873a96f6f45d2",
+        "type": "mqtt in",
+        "z": "ebe873cea28efd11",
+        "name": "Nhận Alert",
+        "topic": "pomo_box_01/alert",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 200,
+        "wires": [
+            [
+                "54c75d85cc349a1a"
+            ]
+        ]
+    },
+    {
+        "id": "54c75d85cc349a1a",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Xử lý Thông báo & Lịch sử",
+        "func": "let d = msg.payload;\nif (typeof d === 'string') {\n    try { d = JSON.parse(d); } catch (e) { return null; }\n}\nconst vn = new Date(Date.now() + 7 * 3600 * 1000);\nconst pad = n => String(n).padStart(2, '0');\nconst timeStr = `${pad(vn.getUTCHours())}:${pad(vn.getUTCMinutes())}:${pad(vn.getUTCSeconds())}`;\nconst fmtHMS = sec => {\n    sec = Math.max(0, Math.floor(Number(sec) || 0));\n    return `${pad(Math.floor(sec / 3600))}:${pad(Math.floor((sec % 3600) / 60))}:${pad(sec % 60)}`;\n};\n\nconst ev = d.event || 'INFO';\nconst durSec = Number(d.total_sec) || flow.get('lastTotalSec') || 1500;\nconst durLabel = d.total_str || fmtHMS(durSec);\nconst tCount = (d.tamper_count !== undefined) ? Number(d.tamper_count) : (flow.get('lastTamperCount') || 0);\nconst phoneTaken = (d.phone_taken !== undefined) ? Number(d.phone_taken) : (flow.get('lastPhoneTaken') || 0);\nconst reason = d.reason || '';\n\nlet stats = flow.get('pomoStats') || { success: 0, failed: 0, totalFocusSec: 0 };\nlet bannerEv = ev;\nlet title = 'Thông báo hộp Pomodoro';\nlet sub = d.msg || '';\nlet badge = ev;\nlet color = '#38BDF8';\n\nif (ev === 'SUCCESS') {\n    stats.success += 1;\n    stats.totalFocusSec += durSec;\n    if (tCount === 0 && phoneTaken === 0) {\n        bannerEv = 'SUCCESS_PERFECT';\n        title = 'CHÚC MỪNG! HOÀN THÀNH XUẤT SẮC!';\n        sub = `Tuyệt vời! Bạn đã tập trung trọn vẹn ${durLabel} không một lần cạy nắp hay lấy máy - Kỷ luật thép!`;\n        badge = 'XUẤT SẮC';\n        color = '#00E676';\n    } else {\n        bannerEv = 'SUCCESS_WARN';\n        title = 'HOÀN THÀNH - NHƯNG CẦN KIÊN TRÌ HƠN!';\n        if (phoneTaken > 0) {\n            sub = `Chúc mừng bạn đã xong ${durLabel}, nhưng bạn đã vi phạm ${tCount} lần (có lấy điện thoại ra ${phoneTaken} lần). Lần sau hãy giữ kỷ luật hơn nhé!`;\n        } else {\n            sub = `Chúc mừng bạn đã xong ${durLabel}, nhưng vẫn mở hé nắp thử gian lận ${tCount} lần! Lần sau cố gắng kiên trì và đừng tò mò nữa nhé!`;\n        }\n        badge = 'CÓ GIAN LẬN';\n        color = '#FBBF24';\n    }\n} else if (ev === 'FAILED') {\n    title = 'THẤT BẠI! ĐÃ HỦY PHIÊN SỚM';\n    sub = d.msg || 'Phiên tập trung đã bị hủy trước khi hết giờ - Hộp đã mở khóa.';\n    badge = 'THẤT BẠI';\n    color = '#FF5252';\n    stats.failed += 1;\n} else if (ev === 'TAMPER' || ev === 'PHONE_TAKEN') {\n    bannerEv = 'TAMPER';\n    if (ev === 'PHONE_TAKEN' || reason === 'LID_AND_PHONE') {\n        title = 'BÁO ĐỘNG! ĐÃ LẤY MẤT ĐIỆN THOẠI KHỎI HỘP!';\n        sub = `Đếm ngược đã TẠM DỪNG! Hãy bỏ điện thoại lại vào hộp và đóng kín nắp ngay để tắt còi! (Lần vi phạm #${tCount || 1})`;\n        badge = 'MẤT MÁY';\n        color = '#FF1744';\n    } else if (reason === 'NO_PHONE') {\n        title = 'BÁO ĐỘNG! ĐÓNG NẮP NHƯNG THIẾU ĐIỆN THOẠI!';\n        sub = 'Không thấy điện thoại trong hộp! Đếm ngược đang tạm dừng - hãy đặt máy lại vào hộp ngay!';\n        badge = 'MẤT MÁY';\n        color = '#FF1744';\n    } else {\n        title = 'CẢNH BÁO VI PHẠM! PHÁT HIỆN CẠY NẮP HỘP!';\n        sub = `Lần vi phạm thứ ${tCount || 1} - Đếm ngược đã tạm dừng, hãy đóng kín nắp lại ngay để tắt còi!`;\n        badge = 'CẠY NẮP';\n        color = '#FF1744';\n    }\n} else if (ev === 'TAMPER_CLEARED') {\n    title = 'ĐÃ KHÔI PHỤC AN TOÀN - TIẾP TỤC ĐẾM NGƯỢC';\n    sub = d.msg || 'Điện thoại đã ở trong hộp và nắp đã đóng kín - Còi báo động đã tắt.';\n    badge = 'AN TOÀN';\n    color = '#69F0AE';\n} else if (ev === 'START') {\n    title = 'ĐÃ KHÓA HỘP - BẮT ĐẦU TẬP TRUNG!';\n    sub = `Thời lượng phiên: ${durLabel} - Chúc bạn tập trung hiệu quả!`;\n    badge = 'BẮT ĐẦU';\n    color = '#38BDF8';\n} else if (ev === 'WARN') {\n    title = 'KHÔNG THỂ KHÓA HỘP!';\n    sub = d.msg || 'Kiểm tra lại điện thoại và nắp hộp.';\n    badge = 'LỖI KHÓA';\n    color = '#FFD600';\n}\n\nflow.set('pomoStats', stats);\nlet hist = flow.get('pomoHistory') || [];\nhist.unshift({ time: timeStr, badge: badge, color: color, msg: sub });\nif (hist.length > 15) hist = hist.slice(0, 15);\nflow.set('pomoHistory', hist);\n\nconst bannerMsg = { payload: { event: bannerEv, title: title, sub: sub, time: timeStr, ts: Date.now() } };\nconst toastMsg  = { topic: title, payload: sub };\nconst logViewMsg = {\n    payload: {\n        stats: {\n            success: stats.success,\n            failed: stats.failed,\n            totalFocusStr: fmtHMS(stats.totalFocusSec)\n        },\n        history: hist\n    }\n};\n\nreturn [bannerMsg, toastMsg, logViewMsg];",
+        "outputs": 3,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "fe08ba3bb95c7320"
+            ],
+            [
+                "e3f33f619b475c9e"
+            ],
+            [
+                "825b78cb8d9bf8e7"
+            ]
+        ]
+    },
+    {
+        "id": "fe08ba3bb95c7320",
+        "type": "ui_template",
+        "z": "ebe873cea28efd11",
+        "group": "b5a80c87d3abb8fb",
+        "name": "Banner Chúc mừng / Vi phạm",
+        "order": 2,
+        "width": "24",
+        "height": "2",
+        "format": "<style>\n  @keyframes pomoGlow { 0%,100% { box-shadow: 0 0 12px rgba(255,214,0,0.6); } 50% { box-shadow: 0 0 26px rgba(105,240,174,0.95); } }\n  @keyframes pomoPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.78; } }\n  .pomo-banner { height:100%; box-sizing:border-box; border-radius:10px; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; }\n  .pomo-idle         { background:#20293d; color:#f1f5f9; border:1px solid #364563; }\n  .pomo-success      { background:linear-gradient(120deg,#fef08a 0%,#bbf7d0 55%,#4ade80 100%); color:#052e16; border:2px solid #facc15; animation:pomoGlow 1.5s infinite; }\n  .pomo-success-warn { background:linear-gradient(120deg,#fde68a 0%,#f59e0b 55%,#22c55e 100%); color:#1c1400; border:2px solid #fde047; }\n  .pomo-failed       { background:linear-gradient(120deg,#ef4444 0%,#991b1b 100%); color:#ffffff; border:2px solid #fca5a5; }\n  .pomo-tamper       { background:linear-gradient(120deg,#ff1744 0%,#ff6d00 100%); color:#ffffff; border:2px solid #fde047; animation:pomoPulse 0.8s infinite; }\n  .pomo-warn         { background:linear-gradient(120deg,#facc15 0%,#f97316 100%); color:#1c1400; border:2px solid #fef08a; }\n  .pomo-start        { background:linear-gradient(120deg,#0284c7 0%,#1d4ed8 100%); color:#ffffff; }\n  .pomo-safe         { background:linear-gradient(120deg,#10b981 0%,#059669 100%); color:#ffffff; }\n  .pomo-line1        { font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }\n  .pomo-line2        { font-size:13.5px; margin-top:3px; opacity:0.95; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }\n  .pomo-btn-x        { background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.25); color:inherit; border-radius:8px; padding:7px 14px; cursor:pointer; font-weight:700; white-space:nowrap; }\n</style>\n\n<div ng-if='!banner' class='pomo-banner pomo-idle'>\n  <div class='pomo-line1'>✨ Hộp Pomodoro IoT sẵn sàng - hãy tập trung làm việc nào!</div>\n</div>\n\n<div ng-if='banner' class='pomo-banner'\n     ng-class=\"{'pomo-success': (banner.event==='SUCCESS' || banner.event==='SUCCESS_PERFECT'), 'pomo-success-warn': banner.event==='SUCCESS_WARN', 'pomo-failed': banner.event==='FAILED', 'pomo-tamper': banner.event==='TAMPER', 'pomo-warn': banner.event==='WARN', 'pomo-start': banner.event==='START', 'pomo-safe': banner.event==='TAMPER_CLEARED'}\">\n  <div style='display:flex; align-items:center; min-width:0; flex:1;'>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='SUCCESS' || banner.event==='SUCCESS_PERFECT'\">🎉🏆</span>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='SUCCESS_WARN'\">🏅⚠️</span>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='FAILED'\">❌</span>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='TAMPER'\">🚨</span>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='WARN'\">⚠️</span>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='START'\">🔒</span>\n    <span style='font-size:28px; margin-right:14px;' ng-if=\"banner.event==='TAMPER_CLEARED'\">✅</span>\n    <div style='min-width:0;'>\n      <div class='pomo-line1'>{{banner.title}}</div>\n      <div class='pomo-line2'>{{banner.sub}} ({{banner.time}})</div>\n    </div>\n  </div>\n  <button class='pomo-btn-x' ng-click='banner = null'>Đóng</button>\n</div>\n\n<script>\n(function(scope) {\n  scope.$watch('msg', function(msg) {\n    if (!msg || !msg.payload) return;\n    if (msg.payload.clear) {\n      scope.banner = null;\n      if (document.body) document.body.classList.remove('pomo-bg-tamper', 'pomo-bg-failed', 'pomo-bg-success');\n      return;\n    }\n    if (msg.payload.event) {\n      scope.banner = msg.payload;\n      var b = document.body;\n      if (b) {\n        var ev = msg.payload.event;\n        if (ev === 'TAMPER') { b.classList.remove('pomo-bg-failed','pomo-bg-success'); b.classList.add('pomo-bg-tamper'); }\n        else if (ev === 'FAILED') { b.classList.remove('pomo-bg-tamper','pomo-bg-success'); b.classList.add('pomo-bg-failed'); }\n        else if (ev === 'SUCCESS' || ev === 'SUCCESS_PERFECT' || ev === 'SUCCESS_WARN') { b.classList.remove('pomo-bg-tamper','pomo-bg-failed'); b.classList.add('pomo-bg-success'); }\n        else if (ev === 'TAMPER_CLEARED' || ev === 'START') { b.classList.remove('pomo-bg-tamper','pomo-bg-failed','pomo-bg-success'); }\n      }\n    }\n  });\n})(scope);\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "x": 640,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e3f33f619b475c9e",
+        "type": "ui_toast",
+        "z": "ebe873cea28efd11",
+        "position": "top right",
+        "displayTime": "6",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "name": "Popup góc phải",
+        "x": 630,
+        "y": 210,
+        "wires": []
+    },
+    {
+        "id": "825b78cb8d9bf8e7",
+        "type": "ui_template",
+        "z": "ebe873cea28efd11",
+        "group": "918d24fcef11577c",
+        "name": "Bảng lịch sử",
+        "order": 1,
+        "width": "24",
+        "height": "4",
+        "format": "<div style='height:100%; display:flex; flex-direction:column; gap:8px; padding:4px 6px 2px; box-sizing:border-box; font-size:13.5px;'>\n  <div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:16px; padding:6px 12px; background:#20293d; border:1px solid #364563; border-radius:8px; white-space:nowrap;'>\n    <div style='display:flex; align-items:center; gap:22px; font-weight:700;'>\n      <span style='color:#94a3b8;'>Hoàn thành: <b style='color:#69F0AE;'>{{(msg.payload && msg.payload.stats ? msg.payload.stats.success : 0)}} phiên</b></span>\n      <span style='color:#94a3b8;'>Thất bại: <b style='color:#FF8A80;'>{{(msg.payload && msg.payload.stats ? msg.payload.stats.failed : 0)}} phiên</b></span>\n      <span style='color:#94a3b8;'>Tổng tập trung: <b style='color:#38BDF8;'>{{(msg.payload && msg.payload.stats ? msg.payload.stats.totalFocusStr : '00:00:00')}}</b></span>\n    </div>\n    <button ng-click=\"send({payload:'clear_all'})\" style='background:#475569; color:#f1f5f9; border:none; border-radius:6px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;'>Xóa lịch sử</button>\n  </div>\n\n  <div style='flex:1; overflow-y:auto; padding:0 4px;'>\n    <div ng-if='!msg.payload || !msg.payload.history || msg.payload.history.length === 0' style='color:#94a3b8; padding:10px 4px;'>Chưa có sự kiện nào trong phiên này.</div>\n    <table ng-if='msg.payload && msg.payload.history && msg.payload.history.length > 0' style='width:100%; border-collapse:collapse;'>\n      <tr ng-repeat='item in msg.payload.history track by $index' style='border-bottom:1px solid #2b3850;'>\n        <td style='padding:8px; width:82px; color:#94a3b8; font-weight:700; white-space:nowrap;'>{{item.time}}</td>\n        <td style='padding:8px; width:126px;'>\n          <span style='padding:3px 9px; border-radius:10px; font-weight:800; font-size:11px; color:#0f172a; white-space:nowrap;' ng-style=\"{'background': item.color}\">{{item.badge}}</span>\n        </td>\n        <td style='padding:8px; color:#e2e8f0;'>{{item.msg}}</td>\n      </tr>\n    </table>\n  </div>\n</div>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "x": 630,
+        "y": 260,
+        "wires": [
+            [
+                "0cd7fbeb434761e6"
+            ]
+        ]
+    },
+    {
+        "id": "0cd7fbeb434761e6",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Xóa lịch sử & số liệu",
+        "func": "if (msg.payload !== 'clear_all') return null;\nflow.set('pomoStats', { success: 0, failed: 0, totalFocusSec: 0 });\nflow.set('pomoHistory', []);\nreturn { payload: { stats: { success: 0, failed: 0, totalFocusStr: '00:00:00' }, history: [] } };",
+        "outputs": 1,
+        "x": 850,
+        "y": 260,
+        "wires": [
+            [
+                "825b78cb8d9bf8e7"
+            ]
+        ]
+    },
+    {
+        "id": "b9f5182a33abb016",
+        "type": "inject",
+        "z": "ebe873cea28efd11",
+        "name": "Khởi tạo 00:25:00",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.4,
+        "topic": "",
+        "payload": "init",
+        "payloadType": "str",
+        "x": 130,
+        "y": 330,
+        "wires": [
+            [
+                "08ac46cdad82de1e"
+            ]
+        ]
+    },
+    {
+        "id": "08ac46cdad82de1e",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Mặc định 0h 25m 0s",
+        "func": "flow.set('durH', 0);\nflow.set('durM', 25);\nflow.set('durS', 0);\nflow.set('targetSec', 1500);\nconst stats = flow.get('pomoStats') || { success: 0, failed: 0, totalFocusSec: 0 };\nconst hist = flow.get('pomoHistory') || [];\nconst pad = n => String(n).padStart(2, '0');\nconst s = stats.totalFocusSec || 0;\nreturn [\n    { topic: 'h', payload: 0 },\n    { topic: 'm', payload: 25 },\n    { topic: 's', payload: 0 },\n    { payload: { stats: { success: stats.success, failed: stats.failed, totalFocusStr: `${pad(Math.floor(s/3600))}:${pad(Math.floor((s%3600)/60))}:${pad(s%60)}` }, history: hist } }\n];",
+        "outputs": 4,
+        "x": 340,
+        "y": 330,
+        "wires": [
+            [
+                "ed87d6f98471f4c3"
+            ],
+            [
+                "9a6ba02dc3259693"
+            ],
+            [
+                "527ab46c64225e38"
+            ],
+            [
+                "825b78cb8d9bf8e7"
+            ]
+        ]
+    },
+    {
+        "id": "ed87d6f98471f4c3",
+        "type": "ui_text_input",
+        "z": "ebe873cea28efd11",
+        "name": "Giờ",
+        "label": "Giờ (0-23)",
+        "tooltip": "Nhập trực tiếp hoặc bấm mũi tên",
+        "group": "5785018f476020e2",
+        "order": 1,
+        "width": "4",
+        "height": "1",
+        "passthru": true,
+        "mode": "number",
+        "delay": "100",
+        "topic": "h",
+        "topicType": "str",
+        "x": 110,
+        "y": 410,
+        "wires": [
+            [
+                "f357fc930d098579"
+            ]
+        ]
+    },
+    {
+        "id": "9a6ba02dc3259693",
+        "type": "ui_text_input",
+        "z": "ebe873cea28efd11",
+        "name": "Phút",
+        "label": "Phút (0-59)",
+        "tooltip": "Nhập trực tiếp hoặc bấm mũi tên",
+        "group": "5785018f476020e2",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "passthru": true,
+        "mode": "number",
+        "delay": "100",
+        "topic": "m",
+        "topicType": "str",
+        "x": 110,
+        "y": 455,
+        "wires": [
+            [
+                "f357fc930d098579"
+            ]
+        ]
+    },
+    {
+        "id": "527ab46c64225e38",
+        "type": "ui_text_input",
+        "z": "ebe873cea28efd11",
+        "name": "Giây",
+        "label": "Giây (0-59)",
+        "tooltip": "Nhập trực tiếp hoặc bấm mũi tên",
+        "group": "5785018f476020e2",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "passthru": true,
+        "mode": "number",
+        "delay": "100",
+        "topic": "s",
+        "topicType": "str",
+        "x": 110,
+        "y": 500,
+        "wires": [
+            [
+                "f357fc930d098579"
+            ]
+        ]
+    },
+    {
+        "id": "f357fc930d098579",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Lưu Giờ:Phút:Giây",
+        "func": "const raw = String(msg.payload ?? '').trim();\nconst val = Math.max(0, parseInt(raw, 10) || 0);\nif (msg.topic === 'h') flow.set('durH', Math.min(23, val));\nif (msg.topic === 'm') flow.set('durM', Math.min(59, val));\nif (msg.topic === 's') flow.set('durS', Math.min(59, val));\n\nconst h = flow.get('durH') ?? 0;\nconst m = flow.get('durM') ?? 25;\nconst s = flow.get('durS') ?? 0;\nflow.set('targetSec', h * 3600 + m * 60 + s);\n\nconst pad = n => String(n).padStart(2, '0');\nreturn { payload: `${pad(h)}:${pad(m)}:${pad(s)}` };",
+        "outputs": 1,
+        "x": 340,
+        "y": 455,
+        "wires": [
+            [
+                "0a91d2543f115b23"
+            ]
+        ]
+    },
+    {
+        "id": "0a91d2543f115b23",
+        "type": "ui_text",
+        "z": "ebe873cea28efd11",
+        "group": "5785018f476020e2",
+        "order": 4,
+        "width": "12",
+        "height": "1",
+        "name": "Thời lượng đã chọn",
+        "label": "Thời lượng đã chọn:",
+        "format": "{{msg.payload || '00:25:00'}}",
+        "layout": "row-spread",
+        "x": 580,
+        "y": 455,
+        "wires": []
+    },
+    {
+        "id": "90997de94dcf7ddd",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Đặt thời gian",
+        "group": "5785018f476020e2",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Đặt thời gian",
+        "tooltip": "Gửi thời lượng mới lên hộp",
+        "color": "#FFFFFF",
+        "bgcolor": "#1D4ED8",
+        "icon": "fa-clock-o",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 110,
+        "y": 570,
+        "wires": [
+            [
+                "8129d9d02b1348bf"
+            ]
+        ]
+    },
+    {
+        "id": "cdb21f3782f5894e",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Bắt đầu khóa",
+        "group": "5785018f476020e2",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Bắt đầu khóa",
+        "tooltip": "Khóa hộp & đếm ngược ngay",
+        "color": "#FFFFFF",
+        "bgcolor": "#15803D",
+        "icon": "fa-lock",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 110,
+        "y": 615,
+        "wires": [
+            [
+                "099e05454646f457"
+            ]
+        ]
+    },
+    {
+        "id": "690365007a71fada",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Hủy sớm",
+        "group": "5785018f476020e2",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Hủy sớm (Thất bại)",
+        "tooltip": "Mở khóa khẩn cấp và tính thất bại",
+        "color": "#FFFFFF",
+        "bgcolor": "#B91C1C",
+        "icon": "fa-times-circle",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 110,
+        "y": 660,
+        "wires": [
+            [
+                "581b48b31035f5d8"
+            ]
+        ]
+    },
+    {
+        "id": "17c5def27c5d4f8a",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Về màn chờ",
+        "group": "5785018f476020e2",
+        "order": 8,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Về màn chờ",
+        "tooltip": "Thoát màn hình kết quả về IDLE",
+        "color": "#FFFFFF",
+        "bgcolor": "#475569",
+        "icon": "fa-refresh",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 110,
+        "y": 705,
+        "wires": [
+            [
+                "c2b063c8348b4cb3"
+            ]
+        ]
+    },
+    {
+        "id": "8129d9d02b1348bf",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Lệnh SET_TIME",
+        "func": "const totalSec = flow.get('targetSec') ?? 1500;\nif (totalSec < 5) {\n    return [null, { topic: 'Thời gian quá ngắn', payload: 'Vui lòng chọn tối thiểu 5 giây!' }];\n}\nconst h = Math.floor(totalSec / 3600);\nconst m = Math.floor((totalSec % 3600) / 60);\nconst s = totalSec % 60;\nreturn [{ payload: JSON.stringify({ cmd: 'SET_TIME', total_sec: totalSec, hours: h, minutes: m, seconds: s }) }, null];",
+        "outputs": 2,
+        "x": 330,
+        "y": 570,
+        "wires": [
+            [
+                "648fb628d54f142e"
+            ],
+            [
+                "e3f33f619b475c9e"
+            ]
+        ]
+    },
+    {
+        "id": "099e05454646f457",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Lệnh START",
+        "func": "const totalSec = flow.get('targetSec') ?? 1500;\nif (totalSec < 5) {\n    return [null, { topic: 'Thời gian quá ngắn', payload: 'Vui lòng chọn tối thiểu 5 giây!' }];\n}\nconst h = Math.floor(totalSec / 3600);\nconst m = Math.floor((totalSec % 3600) / 60);\nconst s = totalSec % 60;\nreturn [{ payload: JSON.stringify({ cmd: 'START', total_sec: totalSec, hours: h, minutes: m, seconds: s }) }, null];",
+        "outputs": 2,
+        "x": 330,
+        "y": 615,
+        "wires": [
+            [
+                "648fb628d54f142e"
+            ],
+            [
+                "e3f33f619b475c9e"
+            ]
+        ]
+    },
+    {
+        "id": "581b48b31035f5d8",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Lệnh ABORT",
+        "func": "return { payload: JSON.stringify({ cmd: 'ABORT' }) };",
+        "outputs": 1,
+        "x": 330,
+        "y": 660,
+        "wires": [
+            [
+                "648fb628d54f142e"
+            ]
+        ]
+    },
+    {
+        "id": "c2b063c8348b4cb3",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Lệnh RESET",
+        "func": "return [{ payload: JSON.stringify({ cmd: 'RESET' }) }, { payload: { clear: true } }];",
+        "outputs": 2,
+        "x": 330,
+        "y": 705,
+        "wires": [
+            [
+                "648fb628d54f142e"
+            ],
+            [
+                "fe08ba3bb95c7320"
+            ]
+        ]
+    },
+    {
+        "id": "648fb628d54f142e",
+        "type": "mqtt out",
+        "z": "ebe873cea28efd11",
+        "name": "Gửi lệnh CMD xuống ESP32",
+        "topic": "pomo_box_01/cmd",
+        "qos": "0",
+        "retain": false,
+        "broker": "mqtt_broker_emqx",
+        "x": 650,
+        "y": 630,
+        "wires": []
+    },
+    {
+        "id": "3c812d5b13602231",
+        "type": "ui_text",
+        "z": "ebe873cea28efd11",
+        "group": "5785018f476020e2",
+        "order": 9,
+        "width": "12",
+        "height": "1",
+        "name": "Giờ VN hiện tại",
+        "label": "Giờ hiện tại (VN):",
+        "format": "{{msg.payload || '--:--:--'}}",
+        "layout": "row-spread",
+        "x": 640,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "654d696d6cec2414",
+        "type": "ui_text_input",
+        "z": "ebe873cea28efd11",
+        "name": "Nhập giờ hẹn",
+        "label": "Hẹn giờ khóa (VD: 21:30 hoặc 21:30:15)",
+        "tooltip": "Nhập 24h dạng HH:MM hoặc HH:MM:SS",
+        "group": "5785018f476020e2",
+        "order": 10,
+        "width": "8",
+        "height": "1",
+        "passthru": true,
+        "mode": "text",
+        "delay": "100",
+        "topic": "",
+        "x": 120,
+        "y": 800,
+        "wires": [
+            [
+                "79499636474688a2"
+            ]
+        ]
+    },
+    {
+        "id": "1650e10993445357",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Xóa giờ hẹn",
+        "group": "5785018f476020e2",
+        "order": 11,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "label": "Xóa giờ hẹn",
+        "tooltip": "Xóa trắng ô giờ hẹn và hủy lịch",
+        "color": "#FFFFFF",
+        "bgcolor": "#64748B",
+        "icon": "fa-eraser",
+        "payload": "clear",
+        "payloadType": "str",
+        "x": 110,
+        "y": 850,
+        "wires": [
+            [
+                "839763cf9ed3762c"
+            ]
+        ]
+    },
+    {
+        "id": "839763cf9ed3762c",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Xóa trắng giờ hẹn",
+        "func": "flow.set('schedEnabled', false);\nflow.set('schedTime', '');\nflow.set('schedTargetSec', null);\nreturn { payload: '' };",
+        "outputs": 1,
+        "x": 330,
+        "y": 850,
+        "wires": [
+            [
+                "654d696d6cec2414"
+            ]
+        ]
+    },
+    {
+        "id": "41cfc23eb9ba0be0",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Bật hẹn giờ",
+        "group": "5785018f476020e2",
+        "order": 12,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Bật hẹn giờ",
+        "tooltip": "Kích hoạt tự động khóa đúng giờ đã nhập",
+        "color": "#FFFFFF",
+        "bgcolor": "#D97706",
+        "icon": "fa-bell",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 110,
+        "y": 900,
+        "wires": [
+            [
+                "3c78e794af30c628"
+            ]
+        ]
+    },
+    {
+        "id": "835d3f383f93a1e8",
+        "type": "ui_button",
+        "z": "ebe873cea28efd11",
+        "name": "Tắt hẹn giờ",
+        "group": "5785018f476020e2",
+        "order": 13,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Tắt hẹn giờ",
+        "tooltip": "Tạm tắt lịch hẹn nhưng vẫn giữ giờ đã nhập",
+        "color": "#FFFFFF",
+        "bgcolor": "#475569",
+        "icon": "fa-bell-slash",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 110,
+        "y": 945,
+        "wires": [
+            [
+                "fc8a72990fe9bccd"
+            ]
+        ]
+    },
+    {
+        "id": "79499636474688a2",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Phân tích HH:MM(:SS)",
+        "func": "const raw = String(msg.payload || '').trim();\nif (!raw) {\n    flow.set('schedTime', '');\n    flow.set('schedTargetSec', null);\n    flow.set('schedEnabled', false);\n    return { payload: 'Chưa bật hẹn giờ' };\n}\nconst m = raw.match(/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/);\nif (!m) {\n    flow.set('schedTime', '');\n    flow.set('schedTargetSec', null);\n    return { payload: 'Nhập dạng HH:MM hoặc HH:MM:SS' };\n}\nconst hh = parseInt(m[1], 10);\nconst mm = parseInt(m[2], 10);\nconst ss = m[3] !== undefined ? parseInt(m[3], 10) : 0;\nif (hh > 23 || mm > 59 || ss > 59) {\n    flow.set('schedTime', '');\n    flow.set('schedTargetSec', null);\n    return { payload: 'Giờ không hợp lệ (00:00:00 - 23:59:59)' };\n}\nconst pad = n => String(n).padStart(2, '0');\nconst norm = `${pad(hh)}:${pad(mm)}:${pad(ss)}`;\nflow.set('schedTime', norm);\nflow.set('schedTargetSec', hh * 3600 + mm * 60 + ss);\nif (flow.get('schedEnabled')) {\n    return { payload: '⏰ Đang hẹn tự khóa lúc ' + norm };\n}\nreturn { payload: 'Đã nhập ' + norm + ' - Bấm Bật hẹn giờ' };",
+        "outputs": 1,
+        "x": 350,
+        "y": 800,
+        "wires": [
+            [
+                "1da7414b6ca92bb4"
+            ]
+        ]
+    },
+    {
+        "id": "3c78e794af30c628",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Kích hoạt hẹn giờ",
+        "func": "const t = flow.get('schedTime') || '';\nif (!t) {\n    flow.set('schedEnabled', false);\n    return [\n        { payload: '⚠️ Chưa nhập đúng giờ hẹn!' },\n        { topic: 'Sai định dạng giờ', payload: 'Nhập giờ dạng HH:MM hoặc HH:MM:SS trước khi bật!' }\n    ];\n}\nflow.set('schedEnabled', true);\nreturn [\n    { payload: '⏰ Đang hẹn tự khóa lúc ' + t },\n    { topic: 'Đã bật hẹn giờ', payload: 'Hộp sẽ tự động khóa lúc ' + t + ' (nhớ bỏ máy & đóng nắp trước).' }\n];",
+        "outputs": 2,
+        "x": 340,
+        "y": 900,
+        "wires": [
+            [
+                "1da7414b6ca92bb4"
+            ],
+            [
+                "e3f33f619b475c9e"
+            ]
+        ]
+    },
+    {
+        "id": "fc8a72990fe9bccd",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Tắt hẹn giờ",
+        "func": "flow.set('schedEnabled', false);\nreturn { payload: 'Đã tắt hẹn giờ (giờ đã nhập vẫn giữ)' };",
+        "outputs": 1,
+        "x": 330,
+        "y": 945,
+        "wires": [
+            [
+                "1da7414b6ca92bb4"
+            ]
+        ]
+    },
+    {
+        "id": "8a5bc473def1154c",
+        "type": "inject",
+        "z": "ebe873cea28efd11",
+        "name": "Chạy mỗi 1 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.2,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 1005,
+        "wires": [
+            [
+                "b1a7826f7037fd59"
+            ]
+        ]
+    },
+    {
+        "id": "b1a7826f7037fd59",
+        "type": "function",
+        "z": "ebe873cea28efd11",
+        "name": "Đồng hồ VN & So khớp 1s",
+        "func": "const vn = new Date(Date.now() + 7 * 3600 * 1000);\nconst pad = n => String(n).padStart(2, '0');\nconst curH = vn.getUTCHours();\nconst curM = vn.getUTCMinutes();\nconst curS = vn.getUTCSeconds();\nconst cur = `${pad(curH)}:${pad(curM)}:${pad(curS)}`;\nconst curSec = curH * 3600 + curM * 60 + curS;\nconst prevSec = flow.get('prevSchedSec');\nflow.set('prevSchedSec', curSec);\n\nconst clockMsg = { payload: cur };\nif (!flow.get('schedEnabled')) {\n    return [clockMsg, null, null, null];\n}\nconst target = flow.get('schedTime') || '';\nconst tSec = flow.get('schedTargetSec');\nconst matched = (target && cur === target) ||\n    (tSec !== undefined && tSec !== null && prevSec !== undefined && prevSec < tSec && curSec >= tSec && (curSec - tSec) <= 3);\nif (!matched) {\n    return [clockMsg, null, null, null];\n}\n\nflow.set('schedEnabled', false);\nconst totalSec = Math.max(5, flow.get('targetSec') ?? 1500);\nconst h = Math.floor(totalSec / 3600);\nconst m = Math.floor((totalSec % 3600) / 60);\nconst s = totalSec % 60;\nreturn [\n    clockMsg,\n    { payload: JSON.stringify({ cmd: 'START', total_sec: totalSec, hours: h, minutes: m, seconds: s }) },\n    { payload: '🚀 Đã tự khóa lúc ' + cur },\n    { topic: 'Đến giờ hẹn!', payload: 'Đã gửi lệnh khóa hộp tự động lúc ' + cur }\n];",
+        "outputs": 4,
+        "x": 360,
+        "y": 1005,
+        "wires": [
+            [
+                "3c812d5b13602231"
+            ],
+            [
+                "648fb628d54f142e"
+            ],
+            [
+                "1da7414b6ca92bb4"
+            ],
+            [
+                "e3f33f619b475c9e"
+            ]
+        ]
+    },
+    {
+        "id": "1da7414b6ca92bb4",
+        "type": "ui_text",
+        "z": "ebe873cea28efd11",
+        "group": "5785018f476020e2",
+        "order": 14,
+        "width": "12",
+        "height": "1",
+        "name": "Trạng thái hẹn giờ",
+        "label": "Trạng thái hẹn:",
+        "format": "{{msg.payload || 'Chưa bật hẹn giờ'}}",
+        "layout": "row-spread",
+        "x": 640,
+        "y": 890,
+        "wires": []
+    }
+]
