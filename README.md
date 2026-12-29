@@ -228,7 +228,7 @@ Thiết bị kết nối tới broker `broker.emqx.io` cổng `1883` và sử d�
 IOT-POMODORO-LOCK-BOX/
 ├── docs/
 │   └── images/            # Ảnh từng linh kiện, ảnh hộp thực tế và ảnh Dashboard
-├── firmware/
+├── src/
 │   └── main.cpp           # Mã nguồn firmware ESP32 đầy đủ
 ├── nodered/
 │   └── flow.json          # Toàn bộ Flow và giao diện Node-RED Dashboard
