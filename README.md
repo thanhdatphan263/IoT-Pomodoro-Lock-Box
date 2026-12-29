@@ -16,7 +16,7 @@
 - **Lớp / Đơn vị:** K68 Kỹ thuật Điện tử và Tin học - Khoa Vật lý, Trường Đại học Khoa học Tự nhiên, ĐHQGHN
 - **Giảng viên hướng dẫn:** Nguyễn Anh Tuấn
 - **Kho lưu trữ:** https://github.com/thanhdatphan263/IoT-Pomodoro-Lock-Box
-- **Video minh họa hoạt động:** *https://drive.google.com/drive/u/1/folders/1rhRuUBqsJ9-9mixpIEoSOtSJJHyyc650*
+
 
 ---
 
@@ -175,9 +175,9 @@ flowchart TD
 ### 7.3. Hình ảnh phần cứng thực tế
 
 <p align="center">
-  <img src="docs/images/hardware-1.jpg" width="260" alt="Toàn cảnh hộp Pomodoro" />
-  <img src="docs/images/hardware-2.jpg" width="260" alt="Bên trong hộp Pomodoro" />
-  <img src="docs/images/hardware-3.jpg" width="260" alt="Bên trong hộp Pomodoro" />
+  <img src="docs/images/hardware-1.png" width="260" alt="Toàn cảnh hộp Pomodoro" />
+  <img src="docs/images/hardware-2.png" width="260" alt="Bên trong hộp Pomodoro" />
+  <img src="docs/images/hardware-3.png" width="260" alt="Bên trong hộp Pomodoro" />
 </p>
 
 ### 7.4. Giao diện dashboard
@@ -306,8 +306,11 @@ IOT-POMODORO-LOCK-BOX/
 | Thời gian hiển thị màn kết quả | <code>10000&nbsp;ms</code> | Tự quay về màn chờ hoặc bấm nút để về ngay |
 
 ---
+## 13. Hoạt động thực tế
 
-## 13. Hướng Phát Triển Mở Rộng
+- **Video minh họa hoạt động:** *https://drive.google.com/drive/u/1/folders/1rhRuUBqsJ9-9mixpIEoSOtSJJHyyc650*
+- 
+## 14. Hướng Phát Triển Mở Rộng
 
 - Bổ sung pin sạc Li-ion kèm mạch sạc và đo dung lượng pin hiển thị ngay trên thanh trạng thái để hộp hoạt động di động không phụ thuộc dây USB.
 - Chuyển kết nối MQTT sang cổng bảo mật TLS 8883 có xác thực tài khoản riêng và bổ sung cổng cấu hình Wi-Fi động thay vì nạp cứng trong mã nguồn.
